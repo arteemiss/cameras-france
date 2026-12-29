@@ -16,6 +16,8 @@ export function parseCoords(s) {
 }
 export const fmtKm = d => d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1).replace('.', ',')} km`;
 export const safeUrl = u => { try { const x = new URL(u); return ['https:', 'http:'].includes(x.protocol) ? x.href : null; } catch { return null; } };
+// Un lien est « direct » s'il mène à l'image ou à la vidéo même, pas à une page où il faut la chercher.
+export const isMedia = u => { try { return /\.(jpe?g|png|webp|gif|mp4|webm)$/i.test(new URL(u).pathname); } catch { return false; } };
 export function age(iso, now = Date.now()) {
   const m = Math.round((now - Date.parse(iso)) / 60000);
   if (!Number.isFinite(m)) return null;

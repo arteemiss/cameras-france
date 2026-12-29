@@ -24,15 +24,15 @@ L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre util
 ## Sources
 | Source | Caméras au 29/12/2026 | Conditions | Affichage | État |
 |---|---|---|---|---|
-| Bison Futé (État, autoroutes) | 259 | Reproduction interdite sans accord, liens autorisés | Lien | Liste lue, 5 fichiers testés |
+| Bison Futé (État, autoroutes) | 259 | Reproduction interdite sans accord, liens autorisés | Lien direct vers la vidéo | Liste lue, 5 fichiers testés |
 | Métropole de Lyon | 15 | Licence Ouverte 2.0 | Image | Testé |
 | Loire-Atlantique | 5 | Licence Ouverte 2.0 | Image | Testé |
-| Orléans Métropole | 16 | Liste en Licence Ouverte 2.0 | Lien | Liste lue, liens non testés |
-| Itinisère (Isère) | 11 | Non trouvées | Lien | Liens non testés |
-| Inforoute 05 (Hautes-Alpes) | 11 | Non trouvées | Lien | Liens non testés |
-| Skaping | 15 | Non trouvées | Lien | Liens non testés |
+| Orléans Métropole | 6 | Liste en Licence Ouverte 2.0 | Lien vers le lecteur Skaping | Pages testées ; les 10 caméras de déchetteries répondent 404 et sont retirées |
+| Itinisère (Isère) | 11 | Non trouvées | Lien direct vers l'image | Testé |
+| Inforoute 05 (Hautes-Alpes) | 11 | Non trouvées | Lien direct vers l'image | Testé |
+| Skaping | 15 | Non trouvées | Lien vers le lecteur | Pages testées |
 | OpenStreetMap | selon le lieu | ODbL, mention obligatoire | Lien | Testé avec des données fictives seulement |
-| Windy | selon le lieu | Clé gratuite, mention et lien obligatoires, images valables 10 min | Image | À tester avec une clé |
+| Windy | selon le lieu | Clé gratuite, mention et lien obligatoires, images valables 10 min | Image, et lecteur Windy pour agrandir | Clé acceptée chez Leon ; agrandissement testé en simulation |
 
 Pistes : autres départements et métropoles, stations de ski, ports et plages, aérodromes, offices de tourisme.
 
