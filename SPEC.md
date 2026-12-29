@@ -45,7 +45,7 @@ Retirée : OpenStreetMap (29/12/2026). Mesure sur 10 agglomérations : 14 liens,
 
 Passage de « lien » à « image » étudié le 29/12/2026 : aucune source encore en lien ne l'autorise clairement. Cas à clarifier : Orléans (liste ouverte, images Skaping) et DIR Centre-Est (son site autorise la reproduction non lucrative avec mention de la source, mais interdit l'imbrication et fournit les vidéos sur demande).
 
-Pistes : autres départements et métropoles, stations de ski, ports et plages, aérodromes, offices de tourisme.
+Inventaire complet des pistes, avec droits et tests : [SOURCES.md](SOURCES.md).
 
 ## Hors périmètre
 Caméras privées ou sans mot de passe, vidéoprotection, prévisions météo (à revoir plus tard), avions, bateaux, globe 3D, comptes, alertes.
