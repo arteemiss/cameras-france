@@ -112,12 +112,13 @@ async function freshPage(c, retry = 1) {
   try {
     const r = await fetch(c.url, { headers: { 'user-agent': 'cam-map-builder/1.0' }, signal: AbortSignal.timeout(45000) }); if (!r.ok) { r.body?.cancel(); return 'erreur ' + r.status; }
     const a = pageAge(await r.text()); return a === null ? 'sans date' : a < -60 ? 'date incohérente' : a < 1440 ? 'ok' : 'image ancienne';
-  } catch { return retry ? freshPage(c, 0) : 'pas de réponse'; }
+  } catch (e) { if (retry) return freshPage(c, 0); console.log('  sans réponse :', c.name, e.cause?.code ?? e.name); return 'pas de réponse'; }
 }
 const network = (key, name, url, licence) => ({ name, url, licence, async get() {
   const todo = JSON.parse(fs.readFileSync(new URL('../data-src/reseaux.json', import.meta.url))).webcams.filter(w => w.net === key), keep = [], stats = {};
   await Promise.all(Array.from({ length: key === 'meteocentre' ? 2 : 6 }, async () => { for (let c; (c = todo.shift());) {
     const s = await (c.page ? freshPage(c) : fresh(c, 24, 1000)); stats[s] = (stats[s] ?? 0) + 1;
+    if (s !== 'ok') console.log(`  écartée (${s}) :`, c.name);
     if (s === 'ok') { const { net, test, page, ...x } = c; keep.push({ direct: false, ...x, kind: 'link' }); }
   } }));
   console.log(key + ', tests :', JSON.stringify(stats)); return keep.sort((a, b) => String(a.id).localeCompare(String(b.id)));
