@@ -8,11 +8,11 @@ Analyse du 29/12/2026. **Depuis, SpotAiR a été ajouté en liens directs** (lot
 - Infoclimat a un annuaire de webcams, mais son site refuse les robots : non lu, à demander par mail.
 - Lieux couverts, gares, RER, centres commerciaux : aucune webcam publiée trouvée à l'intérieur. La vidéosurveillance est exclue. La « Railcam » de Lyon-Perrache et la webcam SkylineWebcams du Trocadéro sont arrêtées.
 
-**Lot 3 (29/12/2026, soir) : d'autres types d'endroits.** 331 caméras ajoutées et 28 retirées, 2 137 au total. Communes ayant une caméra à moins de 10 km : 30,2 % (27,8 % avant) ; à 5 km, 11,3 % ; à 20 km, 65,4 %.
+**Lot 3 (29/12/2026, soir) : d'autres types d'endroits.** 332 caméras ajoutées et 28 retirées, 2 135 au total au dernier contrôle. Communes ayant une caméra à moins de 10 km : 30,0 % (27,8 % avant) ; à 5 km, 11,2 % ; à 20 km, 65,2 %. Presque vides : Tarn-et-Garonne et Charente (3 %), Lot (8 %), Tarn (9 %), Ardennes (10 %).
 
 | Type d'endroit | Résultat | Suite |
 |---|---|---|
-| Aérodromes et aéroclubs | 46 terrains testés, 30 ajoutés (49 vues). Écartés : caméra arrêtée (Vichy, Sedan, Saint-Jean-d'Angély), message de panne (Chambley), page sans image (Guéret, Revel, Belvès...) | Graulhet et Saint-Gaudens ont un lecteur vidéo, image pas encore vue |
+| Aérodromes et aéroclubs | 46 terrains testés, 30 ajoutés (49 vues), plus Alençon, qui n'était pas encore affiché. Écartés : caméra arrêtée (Vichy, Sedan, Saint-Jean-d'Angély), message de panne (Chambley), page sans image (Guéret, Revel, Belvès...) | Graulhet et Saint-Gaudens ont un lecteur vidéo, image pas encore vue |
 | Stations, villages et cols (Webcam-HD) | 331 webcams lues : 40 arrêtées, 140 ajoutées, le reste déjà présent | Contrôle quotidien |
 | Panoramas à 360° (Roundshot) | 13 ajoutés : Tignes, Avoriaz, Valloire, Valmeinier, Val d'Isère, Roche d'Or | Pas d'annuaire public, à compléter station par station |
 | Skaping | Index public des lecteurs : 17 webcams que SpotAiR n'avait pas | Relu chaque jour |
@@ -25,7 +25,7 @@ Analyse du 29/12/2026. **Depuis, SpotAiR a été ajouté en liens directs** (lot
 | SkylineWebcams | Liens vers leurs pages permis, lecture automatique interdite | Non ajouté : fraîcheur invérifiable |
 | Chantiers, Part-Dieu, Grand Paris Express, ports de Calais et Boulogne, bacs de Seine et de Gironde | Aucune webcam publique en service trouvée | |
 
-**Erreur corrigée dans ce lot :** le contrôle de date des pages Viewsurf lisait aussi les vignettes des webcams voisines. Des webcams arrêtées, parfois depuis des années, étaient donc affichées comme à jour. 28 webcams arrêtées ou sans date vérifiable sont retirées, et un test automatique couvre ce cas.
+**Erreur corrigée dans ce lot :** le contrôle de date des pages Viewsurf lisait aussi les vignettes des webcams voisines. Des webcams arrêtées, parfois depuis des années, étaient donc affichées comme à jour. 28 webcams sont retirées : 19 arrêtées et 9 directs sans aperçu le soir du 29/12/2026. Ces 9 directs reviendront d'eux-mêmes si la collecte quotidienne les trouve en marche. Un test automatique couvre ce cas.
 
 **Résultat du lot 1 (mesuré à la publication) :** 1088 liens valides sur 1108 testés (98 %), 1 067 caméras ajoutées après retrait des doublons, 1 417 au total. Communes ayant une caméra à moins de 10 km : environ 23 % (12,4 % avant), ou 22 % sans les caméras Fripon, qui ne montrent que le ciel. Une source n'est dite « testée » que si ses images ont été appelées pour de vrai.
 
