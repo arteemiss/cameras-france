@@ -1,0 +1,40 @@
+# Caméras publiques de France : cahier des charges (prototype)
+
+## Objectif
+Pendant la préparation d'un poser hélico, choisir un lieu et voir les caméras publiques autour, pour juger l'activité sur zone et la météo réelle. C'est un bonus de sécurité : une image ne remplace pas une reconnaissance.
+
+L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre utile.
+
+## Périmètre v1
+- France métropolitaine, Corse comprise. DOM-TOM plus tard.
+- Lieu choisi par recherche, coordonnées, position du téléphone ou appui sur la carte.
+- Les 10 caméras les plus proches, triées par distance, dans un rayon réglable (10 km par défaut).
+- Direct ou image espacée, nette ou floutée : tout est accepté.
+- Utilisable sur téléphone Android.
+- Viser le maximum de sources.
+
+## Règles
+- Uniquement des caméras diffusées volontairement par leur exploitant.
+- Respecter les conditions de chaque source : image dans l'appli si c'est permis, sinon lien vers l'exploitant.
+- Afficher l'heure de l'image quand la source la donne, sinon dire qu'elle n'est pas donnée.
+- Sans caméra ou sans image : « aucune info ». Ne jamais laisser croire que la zone est libre.
+- Signaler les positions approximatives.
+- Aucune clé secrète dans le code : la clé Windy reste sur l'appareil.
+
+## Sources
+| Source | Caméras au 29/12/2026 | Conditions | Affichage | État |
+|---|---|---|---|---|
+| Bison Futé (État, autoroutes) | 259 | Reproduction interdite sans accord, liens autorisés | Lien | Liste lue, 5 fichiers testés |
+| Métropole de Lyon | 15 | Licence Ouverte 2.0 | Image | Testé |
+| Loire-Atlantique | 5 | Licence Ouverte 2.0 | Image | Testé |
+| Orléans Métropole | 16 | Liste en Licence Ouverte 2.0 | Lien | Liste lue, liens non testés |
+| Itinisère (Isère) | 11 | Non trouvées | Lien | Liens non testés |
+| Inforoute 05 (Hautes-Alpes) | 11 | Non trouvées | Lien | Liens non testés |
+| Skaping | 15 | Non trouvées | Lien | Liens non testés |
+| OpenStreetMap | selon le lieu | ODbL, mention obligatoire | Lien | Testé avec des données fictives seulement |
+| Windy | selon le lieu | Clé gratuite, mention et lien obligatoires, images valables 10 min | Image | À tester avec une clé |
+
+Pistes : autres départements et métropoles, stations de ski, ports et plages, aérodromes, offices de tourisme.
+
+## Hors périmètre
+Caméras privées ou sans mot de passe, vidéoprotection, prévisions météo (à revoir plus tard), avions, bateaux, globe 3D, comptes, alertes.

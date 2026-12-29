@@ -1,0 +1,14 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { distKm, nearest, parseCoords, safeUrl, age, fmtKm } from '../public/core.js';
+const lyon = { lat: 45.7576, lon: 4.8317 };
+test('distance Lyon-Paris', () => assert.ok(Math.abs(distKm(lyon, { lat: 48.8566, lon: 2.3522 }) - 392) < 3));
+test('10 max, triées, rayon respecté', () => {
+  const c = Array.from({ length: 15 }, (_, i) => ({ id: i, lat: lyon.lat + (15 - i) * .005, lon: lyon.lon }));
+  const r = nearest(c, lyon, 10); assert.equal(r.shown.length, 10); assert.equal(r.shown[0].id, 14); assert.equal(r.total, 15);
+  assert.equal(nearest(c, lyon, 1).total, 1);
+  assert.equal(nearest(c, { lat: 43, lon: 0 }, 10).next.id, 14);
+});
+test('coordonnées', () => { assert.deepEqual(parseCoords('45.76, 4.83'), { lat: 45.76, lon: 4.83 }); assert.equal(parseCoords('Lyon 3'), null); assert.equal(parseCoords('95, 4'), null); });
+test('url et âge', () => { assert.equal(safeUrl('javascript:alert(1)'), null); assert.equal(age('x'), null); assert.equal(age(new Date(0).toISOString(), 5 * 60000), 'il y a 5 min'); assert.equal(fmtKm(.25), '250 m'); });
+import { lambert93 } from '../scripts/collect.mjs';
+test('Lambert 93', () => { const p = lambert93(652381.02, 6862047.02); assert.ok(distKm(p, { lat: 48.8583, lon: 2.3509 }) < 1.5, JSON.stringify(p)); assert.ok(distKm(lambert93(700000, 6600000), { lat: 46.5, lon: 3 }) < .001); });

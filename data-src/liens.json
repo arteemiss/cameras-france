@@ -1,0 +1,14 @@
+{"_":"Caméras trouvées sur des pages publiques. q = lieu à géocoder (position approximative), dep = département attendu. Lien seulement, l'image n'est pas reprise.",
+"itinisere":[
+["Les Deux Alpes, D213","Les Deux Alpes","38","d213deuxalpes"],["Lac du Chambon, D1091","Barrage du Chambon","38","d1091chambon"],
+["Bourg-d'Oisans, D1091, vue 1","Mairie Le Bourg-d'Oisans","38","d1091bourgnord"],["Bourg-d'Oisans, D1091, vue 2","Mairie Le Bourg-d'Oisans","38","d1091bourgsud"],
+["Rochetaillée, D1091/D526","Rochetaillée Allemond","38","d1091d526rochetaillee"],["Gavet, D1091","Gavet Livet-et-Gavet","38","d1091gavet"],
+["Voreppe G3, D3","Mairie Voreppe","38","d3voreppeg3"],["Voreppe G2, D3","Mairie Voreppe","38","d3voreppeg2"],["Saint-Quentin-sur-Isère, D1532","Mairie Saint-Quentin-sur-Isère","38","d1532stquentinsurisere"],
+["Mizoën, D1091","Mizoën","38","d1091mizoen"],["Col d'Ornon, D526","Col d'Ornon","38","d526coldornon"]],
+"inforoute05":[
+["La Grave vers Briançon","Mairie La Grave","05","camera1/LAC"],["Villar-d'Arène vers Grenoble","Mairie Villar-d'Arêne","05","camera2/VaLC"],["Col du Lautaret 1","Col du Lautaret","05","camera1/LAU1"],["Col du Lautaret 2","Col du Lautaret","05","camera1/LAU2"],
+["Le Monêtier-les-Bains","Mairie Le Monêtier-les-Bains","05","camera1/LaMC"],["La Salle-les-Alpes","Mairie La Salle-les-Alpes","05","camera1/LSC"],["Saint-Chaffrey","Mairie Saint-Chaffrey","05","camera2/SCC"],["Valserres","Mairie Valserres","05","camera2/VLTC"],["Tallard","Mairie Tallard","05","camera2/TAC"],["Tallard aérodrome","Aérodrome de Gap Tallard","05","camera2/TAAC"],["Saint-Firmin","Mairie Saint-Firmin","05","camera2/ValC"]],
+"skaping":[
+["Bourg-d'Oisans, mairie","Mairie Le Bourg-d'Oisans","38","le-bourg-d-oisans/mairie"],["Grenoble, Les Vouillants","Les Vouillants Fontaine","38","grenoble/les-vouillants"],["Grenoble, hôtel de ville","Hôtel de ville Grenoble","38","grenoble/hotel-de-ville"],["Grenoble, Bastille","Fort de la Bastille Grenoble","38","grenoble/bastille"],
+["Chambéry, palais de justice","Palais de justice Chambéry","73","chambery/palais-de-justice"],["Le Bourget-du-Lac","Mairie Le Bourget-du-Lac","73","grandlac/bourgetdulac"],["Aix-les-Bains, Grand Port","Grand Port Aix-les-Bains","73","grandlac/grandport"],["Col du Galibier","Col du Galibier","73","valloire/galibier"],
+["La Grave, village","Mairie La Grave","05","la-grave/hotel-castillan"],["Villar-d'Arène, domaine nordique","Mairie Villar-d'Arêne","05","villar-d-arene/arsine"],["Col du Lautaret, D1091","Col du Lautaret","05","serrechevalier/coldulautaret"],["Serre Chevalier, Monêtier","Mairie Le Monêtier-les-Bains","05","serrechevalier/monetier"],["Briançon, cité Vauban","Cité Vauban Briançon","05","serre-chevalier/briancon"],["Embrun, plage","Mairie Embrun","05","lac-serre-poncon/plage-embrun"],["Le Sauze-du-Lac","Mairie Le Sauze-du-Lac","05","lac-serre-poncon/le-sauze-du-lac"]]}
