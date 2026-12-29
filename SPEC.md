@@ -25,23 +25,25 @@ L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre util
 ## Sources
 | Source | Caméras au 29/12/2026 | Conditions | Affichage | État |
 |---|---|---|---|---|
-| Bison Futé (État, autoroutes) | 259 | Reproduction interdite sans accord, liens autorisés | Lien direct vers la vidéo | Les 259 liens testés : 224 vidéos et 35 images, toutes datées du jour |
+| Bison Futé (État, autoroutes) | 260 | Reproduction interdite sans accord, liens autorisés | Lien direct vers la vidéo | Les 259 liens testés : 224 vidéos et 35 images, toutes datées du jour |
 | Métropole de Lyon | 15 | Licence Ouverte 2.0 | Image | Testé |
 | Loire-Atlantique | 5 | Licence Ouverte 2.0 | Image | Testé |
-| Orléans Métropole | 6 | Liste en Licence Ouverte 2.0 | Lien vers le lecteur Skaping | Pages testées ; les 10 caméras de déchetteries répondent 404 et sont retirées |
-| Itinisère (Isère) | 11 | Non trouvées | Lien direct vers l'image | Testé |
-| Inforoute 05 (Hautes-Alpes) | 49 | Non trouvées | Lien direct vers l'image | 76 caméras testées : 49 montrent une image, 27 répondent « Non autorisé » et sont écartées. Contrôle refait chaque jour |
-| Vision-Environnement | 1 | Non trouvées | Lien vers le lecteur en direct | Testé |
-| Skaping | 16 | Non trouvées | Lien vers le lecteur | Pages testées |
+| Orléans Métropole | 6 | Liste en Licence Ouverte 2.0 ; images hébergées par Skaping, droits à confirmer | Lien vers le lecteur Skaping | Pages testées ; les 10 caméras de déchetteries répondent 404 et sont retirées |
+| Inforoute 05 (Hautes-Alpes) | 49 à 50 | Non trouvées | Lien direct vers l'image | 76 caméras testées : 49 montrent une image, 27 répondent « Non autorisé » et sont écartées. Contrôle refait chaque jour |
+| Vision-Environnement | 1 | Non trouvées, contact : exploitant | Lien vers le lecteur en direct | Testé |
+| Skaping | 16 | Tous droits réservés ; diffusion sur un autre site à demander à Skaping | Lien vers le lecteur | Pages testées |
 | Windy | selon le lieu | Clé gratuite, mention et lien obligatoires, images valables 10 min | Image, et lecteur Windy pour agrandir | Clé testée en réel ; agrandissement testé en simulation |
 
 Retirée : OpenStreetMap (29/12/2026). Mesure sur 10 agglomérations : 14 liens, dont 7 montrent une image, 4 sont hors-sujet (pharmacie, capteurs de vent) et 3 ne répondent pas ; 3 agglomérations n'ont aucun lien. Sur les 7 bons, 5 étaient déjà dans l'appli et les 2 autres y ont été ajoutés à la main.
 
 Étudiées et non ajoutées (29/12/2026) :
 - Autoroutes : 95 caméras de sociétés concessionnaires sont déjà dans la liste de Bison Futé. Les 12 webcams du site de Sanef y figurent déjà. Vinci interdit la reprise et les liens sans accord écrit. Le site de l'ASFA (autoroutes.fr) n'a pas pu être lu.
+- Isère (itinisere.fr), retirée après relecture : accord écrit exigé, même pour un simple lien. Remise possible dès l'accord.
 - Haute-Savoie (inforoute74.fr) et Hautes-Pyrénées (inforoute.ha-py.fr) : leurs mentions légales exigent un accord préalable, même pour un simple lien.
 - Paris, Rennes, Strasbourg, Bordeaux, Toulouse, Grenoble : aucun jeu ouvert d'images de caméras trouvé.
 - Savoie (savoie-route.fr) : site illisible depuis l'outil de collecte (certificat incomplet).
+
+Passage de « lien » à « image » étudié le 29/12/2026 : aucune source encore en lien ne l'autorise clairement. Cas à clarifier : Orléans (liste ouverte, images Skaping) et DIR Centre-Est (son site autorise la reproduction non lucrative avec mention de la source, mais interdit l'imbrication et fournit les vidéos sur demande).
 
 Pistes : autres départements et métropoles, stations de ski, ports et plages, aérodromes, offices de tourisme.
 

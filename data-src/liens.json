@@ -1,10 +1,4 @@
 {"_":"Caméras trouvées sur des pages publiques. q = lieu à géocoder (position approximative), dep = département attendu. Lien seulement, l'image n'est pas reprise.",
-"itinisere":[
-["Les Deux Alpes, D213","Les Deux Alpes","38","d213deuxalpes"],["Lac du Chambon, D1091","Barrage du Chambon","38","d1091chambon"],
-["Bourg-d'Oisans, D1091, vue 1","Mairie Le Bourg-d'Oisans","38","d1091bourgnord"],["Bourg-d'Oisans, D1091, vue 2","Mairie Le Bourg-d'Oisans","38","d1091bourgsud"],
-["Rochetaillée, D1091/D526","Rochetaillée Allemond","38","d1091d526rochetaillee"],["Gavet, D1091","Gavet Livet-et-Gavet","38","d1091gavet"],
-["Voreppe G3, D3","Mairie Voreppe","38","d3voreppeg3"],["Voreppe G2, D3","Mairie Voreppe","38","d3voreppeg2"],["Saint-Quentin-sur-Isère, D1532","Mairie Saint-Quentin-sur-Isère","38","d1532stquentinsurisere"],
-["Mizoën, D1091","Mizoën","38","d1091mizoen"],["Col d'Ornon, D526","Col d'Ornon","38","d526coldornon"]],
 "visionenv":[
 ["Toulouse, la Garonne au Bazacle","Espaces EDF Bazacle Toulouse","31","0059e08f-4d0a-4607-746c-7561-6665-64-a9f1-326949178c77d"]],
 "skaping":[

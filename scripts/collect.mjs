@@ -25,6 +25,13 @@ async function alive(url) {
   if ([404, 410].includes(r.status)) throw new Error(`lien mort : ${url}`);
   return url;
 }
+// Les pages Skaping publient la position exacte de la webcam ; sinon on garde la position approximative du lieu.
+async function pagePos(url) {
+  try {
+    const h = await (await fetch(url, { signal: AbortSignal.timeout(12000) })).text(), g = k => parseFloat(h.match(new RegExp(`place:location:${k}"\\s+content="([-\\d.]+)"`))?.[1]);
+    const lat = g('latitude'), lon = g('longitude'); return lat && lon ? { lat, lon } : null;
+  } catch { return null; }
+}
 async function each(list, fn) { const out = []; for (const x of list) try { out.push(await fn(x)); } catch (e) { console.warn('  ignorée :', e.message); } return out; }
 
 const sources = {
@@ -45,14 +52,13 @@ const sources = {
     return each(await j(OR), async w => {
       await alive(w.url_webcam);
       const town = w.nom_webcam.split(' - ').pop(), adr = w.adresse_complete_equipement;
-      const pos = w.geo_point_webcam ?? await geocode(adr?.includes(town) ? adr : town, '45');
+      const pos = w.geo_point_webcam ?? await pagePos(w.url_webcam) ?? await geocode(adr?.includes(town) ? adr : town, '45');
       return { id: w.id_webcam, name: w.nom_webcam.replace(/^Webcam /, '') + (w.geo_point_webcam ? ', Orléans' : ''), ...pos, kind: 'link', url: w.url_webcam };
     });
   } },
 };
 const links = JSON.parse(fs.readFileSync(LINKS));
-const manual = (name, url, key, mk, kind) => ({ name, url, licence: 'lien vers la caméra', get: () => each(links[key], async ([n, q, dep, ref]) => ({ id: ref, name: n, url: await alive(mk(ref)), ...await geocode(q, dep), kind: 'link', ...kind })) });
-sources.itinisere = manual('Itinisère, Isère', 'https://www.itinisere.fr/', 'itinisere', r => `https://itinisere.fr/webcam/${r}/${r}.jpg`, { direct: true });
+const manual = (name, url, key, mk, kind) => ({ name, url, licence: 'lien vers la caméra', get: () => each(links[key], async ([n, q, dep, ref]) => ({ id: ref, name: n, url: await alive(mk(ref)), ...(await pagePos(mk(ref)) ?? await geocode(q, dep)), kind: 'link', ...kind })) });
 // Les adresses sont prises sans le jeton du site : certaines caméras répondent alors par une petite image « NON AUTORISE », on les écarte.
 sources.inforoute05 = { name: 'Inforoute Hautes-Alpes', url: 'https://www.inforoute05.fr/', licence: 'lien vers la caméra', async get() {
   const f = (await j('https://www.inforoute05.fr/ws/geojson/camera')).features, names = { TRVC2: 'Tunnel des Roches Violettes, vue 2', TRVC3: 'Tunnel des Roches Violettes, vue 3', LAU1: 'Col du Lautaret, vue 1', LAU2: 'Col du Lautaret, vue 2' };
