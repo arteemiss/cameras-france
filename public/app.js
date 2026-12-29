@@ -9,11 +9,11 @@ const dots = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map);
 let circle, centre;
 const windyKey = () => { try { return localStorage.getItem('windyKey') || ''; } catch { return ''; } };
 
-async function windy(p, radius) {
-  const key = windyKey(); if (!key) return [];
+async function windy(p, radius, key = windyKey()) {
+  if (!key) return [];
   const u = `https://api.windy.com/webcams/api/v3/webcams?nearby=${p.lat},${p.lon},${radius}&limit=50&include=images,location,player,urls&lang=fr`;
   const r = await fetch(u, { headers: { 'x-windy-api-key': key } });
-  if (!r.ok) throw new Error(`Windy ${r.status}`);
+  if (!r.ok) throw new Error([401, 403].includes(r.status) ? 'clé refusée' : `erreur ${r.status}`);
   return (await r.json()).webcams.filter(w => w.status === 'active' && w.location).map(w => ({ id: 'windy-' + w.webcamId, name: w.title, lat: w.location.latitude, lon: w.location.longitude, kind: 'image', url: w.images?.current?.preview, page: w.urls?.detail, at: w.lastUpdatedOn, source: 'windy' }));
 }
 // Webcams signalées dans OpenStreetMap, lues en direct autour du lieu (lien seulement).
@@ -66,7 +66,7 @@ async function show(p, zoom = true) {
   $('status').textContent = 'Recherche des caméras…'; $('note').hidden = true; $('list').replaceChildren(); pins.clearLayers();
   const [w, o] = await Promise.allSettled([windy(p, radius), osm(p, radius)]);
   if (mine !== run) return;
-  const warn = (w.status === 'rejected' ? ` Windy n'a pas répondu (${w.reason.message}).` : '') + (o.status === 'rejected' ? " OpenStreetMap n'a pas répondu, il peut manquer des webcams." : '');
+  const warn = (w.status === 'rejected' ? ` Windy n'a pas répondu (${w.reason instanceof TypeError ? 'clé à vérifier dans les réglages' : w.reason.message}).` : '') + (o.status === 'rejected' ? " OpenStreetMap n'a pas répondu, il peut manquer des webcams." : '');
   const extra = [...(w.value ?? []), ...(o.value ?? [])];
   const r = nearest(cams.concat(extra), p, radius); shown = r.shown;
   await live(shown); if (mine !== run) return;
@@ -100,7 +100,22 @@ $('search').onsubmit = async e => {
   } catch { $('status').textContent = 'La recherche de lieu ne répond pas. Tu peux toucher la carte.'; }
 };
 $('wk').value = windyKey();
-$('windy').onsubmit = e => { e.preventDefault(); try { localStorage.setItem('windyKey', $('wk').value.trim()); } catch {} if (place) show(place); };
+$('windy').onsubmit = async e => {
+  e.preventDefault();
+  const key = $('wk').value.trim(), say = t => { $('wmsg').textContent = t; }, b = $('windy').querySelector('button');
+  $('wk').blur();
+  try { key ? localStorage.setItem('windyKey', key) : localStorage.removeItem('windyKey'); } catch { return say("Ce navigateur refuse d'enregistrer la clé (navigation privée ?)."); }
+  if (!key) { say('Clé effacée.'); if (place) show(place, false); return; }
+  b.disabled = true; say('Clé enregistrée, vérification auprès de Windy…');
+  try {
+    const n = (await windy(place ?? { lat: 45.7576, lon: 4.8317 }, 50, key)).length;
+    say(`✓ La clé marche : ${n === 50 ? 'au moins 50' : n} webcam${n > 1 ? 's' : ''} Windy à moins de 50 km ${place ? 'de ton lieu' : 'de Lyon (essai)'}. ${place ? 'La liste est à jour.' : 'Choisis maintenant un lieu.'}`);
+    if (place) show(place, false);
+  } catch (err) {
+    // Windy répond aux clés refusées sans en-tête CORS : le navigateur n'y voit qu'un échec réseau (TypeError).
+    say(err.message === 'clé refusée' || (err instanceof TypeError && navigator.onLine) ? "✗ Clé enregistrée, mais Windy n'a pas accepté la demande. Le plus probable : la clé. Vérifie que c'est bien une clé « Webcams » (pas « Map » ni « Point Forecast »). Une clé neuve peut mettre quelques minutes à marcher." : `✗ Clé enregistrée, mais Windy ne répond pas (${err.message}). Réessaie dans un moment.`);
+  } finally { b.disabled = false; }
+};
 try {
   const r = await fetch('data/cameras.json', { cache: 'no-cache' }); if (!r.ok) throw 0;
   const d = await r.json(); cams = d.cameras; srcs = d.sources;
