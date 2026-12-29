@@ -116,7 +116,8 @@ async function freshPage(c, retry = 1) {
 }
 const network = (key, name, url, licence) => ({ name, url, licence, async get() {
   const todo = JSON.parse(fs.readFileSync(new URL('../data-src/reseaux.json', import.meta.url))).webcams.filter(w => w.net === key), keep = [], stats = {};
-  await Promise.all(Array.from({ length: key === 'meteocentre' ? 2 : 6 }, async () => { for (let c; (c = todo.shift());) {
+  await Promise.all(Array.from({ length: key === 'meteocentre' ? 1 : 6 }, async () => { for (let c; (c = todo.shift());) {
+    if (key === 'meteocentre') await new Promise(k => setTimeout(k, 6000)); // petit site associatif : une page toutes les 6 s
     const s = await (c.page ? freshPage(c) : fresh(c, 24, 1000)); stats[s] = (stats[s] ?? 0) + 1;
     if (s !== 'ok') console.log(`  écartée (${s}) :`, c.name);
     if (s === 'ok') { const { net, test, page, ...x } = c; keep.push({ direct: false, ...x, kind: 'link' }); }
