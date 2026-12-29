@@ -80,7 +80,7 @@ export const paris = (d = new Date()) => Date.parse(d.toLocaleString('sv-SE', { 
 export function pathAge(url, now = paris()) { // minutes, d'après .../2026/12/29/large/13-10.jpg (heure de Paris)
   const m = url?.match(/\/(\d{4})\/(\d\d)\/(\d\d)\/(?:.*\/)?(\d\d)-(\d\d)\.\w+$/); return m ? (now - Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5])) / 60000 : null;
 }
-async function fresh(c, maxH = 48, min = 5000) { // une image de nuit, presque noire, peut peser moins de 2 Ko
+async function fresh(c, maxH = 48, min = 5000, retry = 1) { // une image de nuit, presque noire, peut peser moins de 2 Ko
   const h = { 'user-agent': 'cam-map-builder/1.0' }, signal = AbortSignal.timeout(15000);
   try {
     if (c.test?.includes('//api.skaping.com/')) {
@@ -92,7 +92,7 @@ async function fresh(c, maxH = 48, min = 5000) { // une image de nuit, presque n
     if (!r.headers.get('content-type')?.startsWith('image/')) { r.body?.cancel(); return "pas une image"; }
     const at = Date.parse(r.headers.get('last-modified') ?? ''); if (Date.now() - at > maxH * 3600e3) { r.body?.cancel(); return 'image ancienne'; }
     return (await r.arrayBuffer()).byteLength < min ? 'image vide' : 'ok';
-  } catch { return 'pas de réponse'; }
+  } catch { return retry ? fresh(c, maxH, min, 0) : 'pas de réponse'; }
 }
 sources.spotair = { name: 'SpotAiR Webcams Database', url: 'https://webcams.spotair.mobi/legal.php', licence: 'positions et liens sous licence ODbL, images à leurs exploitants', async get() {
   const list = JSON.parse(fs.readFileSync(new URL('../data-src/spotair.json', import.meta.url))).webcams, todo = [...list], keep = [], stats = {};
