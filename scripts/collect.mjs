@@ -1,6 +1,8 @@
 // Construit public/data/cameras.json. Une source en panne garde ses caméras de la fois précédente.
 import fs from 'node:fs';
+import net from 'node:net';
 import { fileURLToPath } from 'node:url';
+net.setDefaultAutoSelectFamilyAttemptTimeout(5000); // par défaut 250 ms : trop court pour les petits serveurs d'aéroclubs
 const OUT = new URL('../public/data/cameras.json', import.meta.url), LINKS = new URL('../data-src/liens.json', import.meta.url);
 const BF = 'https://www.bison-fute.gouv.fr/', LY = 'https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?SERVICE=WFS&VERSION=2.0.0&request=GetFeature&typename=metropole-de-lyon:pvo_patrimoine_voirie.pvocameracriter&outputFormat=application/json&SRSNAME=EPSG:4326';
 const OR = 'https://data.orleans-metropole.fr/api/explore/v2.1/catalog/datasets/om-webcam-dispositif/exports/json';
@@ -96,7 +98,7 @@ async function fresh(c, maxH = 48, min = 5000, retry = 1) { // une image de nuit
     const at = Date.parse(r.headers.get('last-modified') ?? ''); if (Date.now() - at > maxH * 3600e3) { r.body?.cancel(); return 'image ancienne'; }
     if (type.startsWith('video/')) { r.body?.cancel(); return 'ok'; }
     return (await r.arrayBuffer()).byteLength < min ? 'image vide' : 'ok';
-  } catch { return retry ? fresh(c, maxH, min, 0) : 'pas de réponse'; }
+  } catch (e) { if (retry) return fresh(c, maxH, min, 0); if (c.net) console.log('  sans réponse :', c.name, e.cause?.code ?? e.cause?.message ?? e.name); return 'pas de réponse'; }
 }
 sources.spotair = { name: 'SpotAiR Webcams Database', url: 'https://webcams.spotair.mobi/legal.php', licence: 'positions et liens sous licence ODbL, images à leurs exploitants', async get() {
   const list = JSON.parse(fs.readFileSync(new URL('../data-src/spotair.json', import.meta.url))).webcams, todo = [...list], keep = [], stats = {};
@@ -132,7 +134,7 @@ const network = (key, name, url, licence) => ({ name, url, licence, async get() 
     if (key === 'meteocentre') await new Promise(k => setTimeout(k, 6000)); // petit site associatif : une page toutes les 6 s
     const s = await (c.page ? freshPage(c) : fresh(c, 24, c.min ?? 1000)); stats[s] = (stats[s] ?? 0) + 1;
     if (s !== 'ok') console.log(`  écartée (${s}) :`, c.name);
-    if (s === 'ok') { const { net, test, page, min, ...x } = c; keep.push({ direct: false, ...x, kind: 'link' }); }
+    if (s === 'ok') { const { net: _, test, page, min, ...x } = c; keep.push({ direct: false, ...x, kind: 'link' }); }
   } }));
   console.log(key + ', tests :', JSON.stringify(stats)); return keep.sort((a, b) => String(a.id).localeCompare(String(b.id)));
 } });
