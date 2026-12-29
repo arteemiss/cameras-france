@@ -18,6 +18,7 @@ L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre util
 - Respecter les conditions de chaque source : image dans l'appli si c'est permis, sinon lien vers l'exploitant.
 - Afficher l'heure de l'image quand la source la donne, sinon dire qu'elle n'est pas donnée.
 - Sans caméra ou sans image : « aucune info ». Ne jamais laisser croire que la zone est libre.
+- N'ajouter une source que si ses liens ont été testés et mènent droit à une image, une vidéo ou un lecteur.
 - Signaler les positions approximatives.
 - Aucune clé secrète dans le code : la clé Windy reste sur l'appareil.
 
@@ -31,8 +32,9 @@ L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre util
 | Itinisère (Isère) | 11 | Non trouvées | Lien direct vers l'image | Testé |
 | Inforoute 05 (Hautes-Alpes) | 11 | Non trouvées | Lien direct vers l'image | Testé |
 | Skaping | 15 | Non trouvées | Lien vers le lecteur | Pages testées |
-| OpenStreetMap | selon le lieu | ODbL, mention obligatoire | Lien | Testé avec des données fictives seulement |
-| Windy | selon le lieu | Clé gratuite, mention et lien obligatoires, images valables 10 min | Image, et lecteur Windy pour agrandir | Clé acceptée chez Leon ; agrandissement testé en simulation |
+| Windy | selon le lieu | Clé gratuite, mention et lien obligatoires, images valables 10 min | Image, et lecteur Windy pour agrandir | Clé testée en réel ; agrandissement testé en simulation |
+
+Retirée : OpenStreetMap (29/12/2026). N'importe qui peut y remplir le champ « webcam », sans contrôle : lors d'un essai réel, il a renvoyé des commerces et des liens morts. Le service refusant nos connexions, sa qualité n'a pas pu être mesurée.
 
 Pistes : autres départements et métropoles, stations de ski, ports et plages, aérodromes, offices de tourisme.
 

@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict';
-import { distKm, nearest, parseCoords, safeUrl, isMedia, age, fmtKm } from '../public/core.js';
+import { distKm, nearest, parseCoords, safeUrl, age, fmtKm } from '../public/core.js';
 const lyon = { lat: 45.7576, lon: 4.8317 };
 test('distance Lyon-Paris', () => assert.ok(Math.abs(distKm(lyon, { lat: 48.8566, lon: 2.3522 }) - 392) < 3));
 test('10 max, triées, rayon respecté', () => {
@@ -12,4 +12,3 @@ test('coordonnées', () => { assert.deepEqual(parseCoords('45.76, 4.83'), { lat:
 test('url et âge', () => { assert.equal(safeUrl('javascript:alert(1)'), null); assert.equal(age('x'), null); assert.equal(age(new Date(0).toISOString(), 5 * 60000), 'il y a 5 min'); assert.equal(fmtKm(.25), '250 m'); });
 import { lambert93 } from '../scripts/collect.mjs';
 test('Lambert 93', () => { const p = lambert93(652381.02, 6862047.02); assert.ok(distKm(p, { lat: 48.8583, lon: 2.3509 }) < 1.5, JSON.stringify(p)); assert.ok(distKm(lambert93(700000, 6600000), { lat: 46.5, lon: 3 }) < .001); });
-test('lien direct', () => { assert.ok(isMedia('https://a.fr/x.JPG?size=1')); assert.ok(!isMedia('https://a.fr/webcam')); assert.ok(!isMedia('n/a')); });

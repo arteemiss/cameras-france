@@ -1,4 +1,4 @@
-import { nearest, parseCoords, fmtKm, safeUrl, isMedia, age } from './core.js?v=dev';
+import { nearest, parseCoords, fmtKm, safeUrl, age } from './core.js?v=dev';
 const $ = id => document.getElementById(id), L = window.L;
 const el = (t, props = {}, ...kids) => { const e = Object.assign(document.createElement(t), props); e.append(...kids.filter(Boolean)); return e; };
 let cams = [], srcs = {}, place = null, shown = [], run = 0;
@@ -15,13 +15,6 @@ async function windy(p, radius, key = windyKey()) {
   const r = await fetch(u, { headers: { 'x-windy-api-key': key }, signal: AbortSignal.timeout(12000) });
   if (!r.ok) throw new Error([401, 403].includes(r.status) ? 'clé refusée' : `erreur ${r.status}`);
   return (await r.json()).webcams.filter(w => w.status === 'active' && w.location).map(w => ({ id: 'windy-' + w.webcamId, name: w.title, lat: w.location.latitude, lon: w.location.longitude, kind: 'image', url: w.images?.current?.preview, player: w.player?.live || w.player?.day, direct: true, page: w.urls?.detail, at: w.lastUpdatedOn, source: 'windy' }));
-}
-// Webcams signalées dans OpenStreetMap, lues en direct autour du lieu (lien seulement).
-async function osm(p, radius) {
-  const q = `[out:json][timeout:15];nwr(around:${Math.min(radius, 50) * 1000},${p.lat},${p.lon})[~"^(contact:webcam|webcam)$"~"^https?://"];out center tags 60;`;
-  const r = await fetch('https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(q), { signal: AbortSignal.timeout(15000) });
-  if (!r.ok) throw new Error(r.status);
-  return (await r.json()).elements.map(e => ({ id: `osm-${e.type}-${e.id}`, name: e.tags.name || 'Webcam', lat: e.lat ?? e.center?.lat, lon: e.lon ?? e.center?.lon, kind: 'link', url: e.tags['contact:webcam'] || e.tags.webcam, direct: isMedia(e.tags['contact:webcam'] || e.tags.webcam), source: 'osm' })).filter(c => c.lat && safeUrl(c.url));
 }
 const LYON = 'https://data.grandlyon.com/geoserver/metropole-de-lyon/ows?SERVICE=WFS&VERSION=2.0.0&request=GetFeature&typename=metropole-de-lyon:pvo_patrimoine_voirie.pvocameracriter&outputFormat=application/json&SRSNAME=EPSG:4326';
 const LOIRE = 'https://data.loire-atlantique.fr/api/explore/v2.1/catalog/datasets/224400028_webcams-du-pont-de-saint-nazaire-et-des-bacs-de-loire-rt/exports/json';
@@ -40,7 +33,7 @@ function view(c) {
   const url = safeUrl(c.url), page = safeUrl(c.page);
   if (c.source === 'loire' && !url) return none('Aucune info : image indisponible');
   if (!url || (c.kind === 'image' && url.startsWith('http:') && location.protocol === 'https:')) return none("Image visible uniquement sur le site de l'exploitant");
-  if (c.kind === 'link') return el('a', { className: 'v none', href: url, target: '_blank', rel: 'noopener noreferrer' }, el('span', { textContent: c.direct ? (/\.(mp4|webm)$/i.test(new URL(url).pathname) ? 'Voir la vidéo ↗' : "Voir l'image ↗") : c.viewer ? 'Ouvrir le lecteur de la webcam ↗' : 'Ouvrir la page de la webcam ↗' }), el('small', { textContent: c.direct ? "S'ouvre directement" : c.viewer ? "L'image est en grand sur la page" : "Il faudra peut-être chercher l'image sur la page" }));
+  if (c.kind === 'link') return el('a', { className: 'v none', href: url, target: '_blank', rel: 'noopener noreferrer' }, el('span', { textContent: c.direct ? (/\.(mp4|webm)$/i.test(new URL(url).pathname) ? 'Voir la vidéo ↗' : "Voir l'image ↗") : 'Ouvrir le lecteur de la webcam ↗' }), el('small', { textContent: c.direct ? "S'ouvre directement" : "L'image est en grand sur la page" }));
   const player = safeUrl(c.player);
   const src = c.source === 'windy' ? url : url + (url.includes('?') ? '&' : '?') + '_=' + Math.floor(Date.now() / 60000);
   const i = el('img', { className: 'v', alt: `Vue de la caméra ${c.name}`, loading: 'lazy', onerror() { this.replaceWith(none('Aucune info : image indisponible')); } });
@@ -69,11 +62,11 @@ async function show(p, zoom = true) {
   centre = L.circleMarker(p, { radius: 6, color: '#fff', weight: 2, fillColor: '#c62828', fillOpacity: 1, interactive: false }).addTo(map);
   if (zoom) map.fitBounds(circle.getBounds());
   $('status').textContent = 'Recherche des caméras…'; $('note').hidden = true; $('list').replaceChildren(); pins.clearLayers();
-  const [w, o] = await Promise.allSettled([windy(p, radius), osm(p, radius)]);
+  const [w] = await Promise.allSettled([windy(p, radius)]);
   if (mine !== run) return;
-  const warn = (w.status === 'rejected' ? ` Windy n'a pas répondu (${w.reason instanceof TypeError ? 'clé à vérifier dans les réglages' : w.reason.message}).` : '') + (o.status === 'rejected' ? " OpenStreetMap n'a pas répondu, il peut manquer des webcams." : '');
-  const extra = [...(w.value ?? []), ...(o.value ?? [])];
-  const only = $('only').checked, r = nearest(cams.concat(extra).filter(c => !only || c.direct || c.viewer || c.kind === 'image'), p, radius); shown = r.shown;
+  const warn = (w.status === 'rejected' ? ` Windy n'a pas répondu (${w.reason instanceof TypeError ? 'clé à vérifier dans les réglages' : w.reason.message}).` : '');
+  const extra = w.value ?? [];
+  const r = nearest(cams.concat(extra), p, radius); shown = r.shown;
   await live(shown); if (mine !== run) return;
   $('status').textContent = r.total ? `${r.total} caméra${r.total > 1 ? 's' : ''} dans un rayon de ${radius} km${r.total > 10 ? ', voici les 10 plus proches' : ''}` : `Aucune info : pas de caméra connue à moins de ${radius} km`;
   $('note').hidden = false;
@@ -88,8 +81,6 @@ async function show(p, zoom = true) {
 map.on('click', e => show({ lat: e.latlng.lat, lon: e.latlng.wrap().lng }, false));
 $('radius').oninput = () => { $('rv').textContent = $('radius').value + ' km'; };
 $('radius').onchange = () => place && show(place);
-$('only').checked = (() => { try { return localStorage.getItem('only') === '1'; } catch { return false; } })();
-$('only').onchange = () => { try { localStorage.setItem('only', $('only').checked ? '1' : '0'); } catch {} if (place) show(place, false); };
 $('layer').onclick = () => { const o = map.hasLayer(ortho); (o ? ortho : plan).remove(); (o ? plan : ortho).addTo(map); $('layer').textContent = o ? 'Vue aérienne' : 'Vue plan'; };
 $('gps').onclick = () => navigator.geolocation.getCurrentPosition(g => show({ lat: g.coords.latitude, lon: g.coords.longitude }), () => { $('status').textContent = "Position indisponible : autorise la localisation ou cherche un lieu."; });
 $('search').onsubmit = async e => {
@@ -127,9 +118,9 @@ $('windy').onsubmit = async e => {
 try {
   const r = await fetch('data/cameras.json', { cache: 'no-cache' }); if (!r.ok) throw 0;
   const d = await r.json(); cams = d.cameras; srcs = d.sources;
-  srcs.windy = { name: 'Webcams fournies par windy.com' }; srcs.osm = { name: '© les contributeurs d’OpenStreetMap' };
+  srcs.windy = { name: 'Webcams fournies par windy.com' };
   $('meta').textContent = `${cams.length} caméras. Liste mise à jour le ${new Date(d.generated).toLocaleDateString('fr-FR')}.`;
-  $('sources').append(...Object.entries(srcs).filter(([k]) => !['windy', 'osm'].includes(k)).map(([, s]) => el('li', {}, safeUrl(s.url) ? el('a', { href: safeUrl(s.url), target: '_blank', rel: 'noopener noreferrer', textContent: s.name }) : s.name, ` : ${s.count} (${s.licence})`)));
+  $('sources').append(...Object.entries(srcs).filter(([k]) => k !== 'windy').map(([, s]) => el('li', {}, safeUrl(s.url) ? el('a', { href: safeUrl(s.url), target: '_blank', rel: 'noopener noreferrer', textContent: s.name }) : s.name, ` : ${s.count} (${s.licence})`)));
   cams.forEach(c => L.circleMarker(c, { radius: 4, weight: 1, color: '#fff', fillColor: '#0b5f7a', fillOpacity: .9, interactive: false }).addTo(dots));
 } catch { $('status').textContent = 'La liste des caméras ne se charge pas. Recharge la page.'; }
 const h = location.hash.slice(1).split(',').map(Number);
