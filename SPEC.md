@@ -30,12 +30,18 @@ L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre util
 | Loire-Atlantique | 5 | Licence Ouverte 2.0 | Image | Testé |
 | Orléans Métropole | 6 | Liste en Licence Ouverte 2.0 | Lien vers le lecteur Skaping | Pages testées ; les 10 caméras de déchetteries répondent 404 et sont retirées |
 | Itinisère (Isère) | 11 | Non trouvées | Lien direct vers l'image | Testé |
-| Inforoute 05 (Hautes-Alpes) | 11 | Non trouvées | Lien direct vers l'image | Testé |
+| Inforoute 05 (Hautes-Alpes) | 49 | Non trouvées | Lien direct vers l'image | 76 caméras testées : 49 montrent une image, 27 répondent « Non autorisé » et sont écartées. Contrôle refait chaque jour |
 | Vision-Environnement | 1 | Non trouvées | Lien vers le lecteur en direct | Testé |
 | Skaping | 16 | Non trouvées | Lien vers le lecteur | Pages testées |
 | Windy | selon le lieu | Clé gratuite, mention et lien obligatoires, images valables 10 min | Image, et lecteur Windy pour agrandir | Clé testée en réel ; agrandissement testé en simulation |
 
 Retirée : OpenStreetMap (29/12/2026). Mesure sur 10 agglomérations : 14 liens, dont 7 montrent une image, 4 sont hors-sujet (pharmacie, capteurs de vent) et 3 ne répondent pas ; 3 agglomérations n'ont aucun lien. Sur les 7 bons, 5 étaient déjà dans l'appli et les 2 autres y ont été ajoutés à la main.
+
+Étudiées et non ajoutées (29/12/2026) :
+- Autoroutes : 95 caméras de sociétés concessionnaires sont déjà dans la liste de Bison Futé. Les 12 webcams du site de Sanef y figurent déjà. Vinci interdit la reprise et les liens sans accord écrit. Le site de l'ASFA (autoroutes.fr) n'a pas pu être lu.
+- Haute-Savoie (inforoute74.fr) et Hautes-Pyrénées (inforoute.ha-py.fr) : leurs mentions légales exigent un accord préalable, même pour un simple lien.
+- Paris, Rennes, Strasbourg, Bordeaux, Toulouse, Grenoble : aucun jeu ouvert d'images de caméras trouvé.
+- Savoie (savoie-route.fr) : site illisible depuis l'outil de collecte (certificat incomplet).
 
 Pistes : autres départements et métropoles, stations de ski, ports et plages, aérodromes, offices de tourisme.
 

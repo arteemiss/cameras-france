@@ -53,7 +53,19 @@ const sources = {
 const links = JSON.parse(fs.readFileSync(LINKS));
 const manual = (name, url, key, mk, kind) => ({ name, url, licence: 'lien vers la caméra', get: () => each(links[key], async ([n, q, dep, ref]) => ({ id: ref, name: n, url: await alive(mk(ref)), ...await geocode(q, dep), kind: 'link', ...kind })) });
 sources.itinisere = manual('Itinisère, Isère', 'https://www.itinisere.fr/', 'itinisere', r => `https://itinisere.fr/webcam/${r}/${r}.jpg`, { direct: true });
-sources.inforoute05 = manual('Inforoute Hautes-Alpes', 'https://www.inforoute05.fr/', 'inforoute05', r => { const [h, f] = r.split('/'); return `https://${h}.inforoute05.fr/image/${f}.jpg?size=LARGE`; }, { direct: true });
+// Les adresses sont prises sans le jeton du site : certaines caméras répondent alors par une petite image « NON AUTORISE », on les écarte.
+sources.inforoute05 = { name: 'Inforoute Hautes-Alpes', url: 'https://www.inforoute05.fr/', licence: 'lien vers la caméra', async get() {
+  const f = (await j('https://www.inforoute05.fr/ws/geojson/camera')).features, names = { TRVC2: 'Tunnel des Roches Violettes, vue 2', TRVC3: 'Tunnel des Roches Violettes, vue 3', LAU1: 'Col du Lautaret, vue 1', LAU2: 'Col du Lautaret, vue 2' };
+  return (await Promise.all(f.map(async c => {
+    const u = new URL(c.imageUrl); u.search = '?size=LARGE';
+    try {
+      const r = await fetch(u, { signal: AbortSignal.timeout(20000) }), size = (await r.arrayBuffer()).byteLength;
+      if (!r.ok || !r.headers.get('content-type')?.startsWith('image/') || size < 15000) return null;
+    } catch { return null; }
+    const id = u.pathname.split('/').pop().replace('.jpg', ''), [lon, lat] = c.geometry.coordinates;
+    return { id, name: names[id] ?? c.libelle.replace(/\s+/g, ' ').trim(), lat, lon, kind: 'link', direct: true, url: u.href };
+  }))).filter(Boolean);
+} };
 sources.visionenv = manual('Vision-Environnement', 'https://www.vision-environnement.com/', 'visionenv', r => `https://visionenvironnement.quanteec.com/embeded/embeded.html?uuid=${r}&type=live&analyticsID=visionenvironnement`);
 sources.skaping = manual('Skaping', 'https://www.skaping.com/', 'skaping', r => 'https://www.skaping.com/' + r);
 
