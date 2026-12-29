@@ -31,10 +31,11 @@ L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre util
 | Orléans Métropole | 6 | Liste en Licence Ouverte 2.0 | Lien vers le lecteur Skaping | Pages testées ; les 10 caméras de déchetteries répondent 404 et sont retirées |
 | Itinisère (Isère) | 11 | Non trouvées | Lien direct vers l'image | Testé |
 | Inforoute 05 (Hautes-Alpes) | 11 | Non trouvées | Lien direct vers l'image | Testé |
-| Skaping | 15 | Non trouvées | Lien vers le lecteur | Pages testées |
+| Vision-Environnement | 1 | Non trouvées | Lien vers le lecteur en direct | Testé |
+| Skaping | 16 | Non trouvées | Lien vers le lecteur | Pages testées |
 | Windy | selon le lieu | Clé gratuite, mention et lien obligatoires, images valables 10 min | Image, et lecteur Windy pour agrandir | Clé testée en réel ; agrandissement testé en simulation |
 
-Retirée : OpenStreetMap (29/12/2026). N'importe qui peut y remplir le champ « webcam », sans contrôle : lors d'un essai réel, il a renvoyé des commerces et des liens morts. Le service refusant nos connexions, sa qualité n'a pas pu être mesurée.
+Retirée : OpenStreetMap (29/12/2026). Mesure sur 10 agglomérations : 14 liens, dont 7 montrent une image, 4 sont hors-sujet (pharmacie, capteurs de vent) et 3 ne répondent pas ; 3 agglomérations n'ont aucun lien. Sur les 7 bons, 5 étaient déjà dans l'appli et les 2 autres y ont été ajoutés à la main.
 
 Pistes : autres départements et métropoles, stations de ski, ports et plages, aérodromes, offices de tourisme.
 

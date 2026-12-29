@@ -54,6 +54,7 @@ const links = JSON.parse(fs.readFileSync(LINKS));
 const manual = (name, url, key, mk, kind) => ({ name, url, licence: 'lien vers la caméra', get: () => each(links[key], async ([n, q, dep, ref]) => ({ id: ref, name: n, url: await alive(mk(ref)), ...await geocode(q, dep), kind: 'link', ...kind })) });
 sources.itinisere = manual('Itinisère, Isère', 'https://www.itinisere.fr/', 'itinisere', r => `https://itinisere.fr/webcam/${r}/${r}.jpg`, { direct: true });
 sources.inforoute05 = manual('Inforoute Hautes-Alpes', 'https://www.inforoute05.fr/', 'inforoute05', r => { const [h, f] = r.split('/'); return `https://${h}.inforoute05.fr/image/${f}.jpg?size=LARGE`; }, { direct: true });
+sources.visionenv = manual('Vision-Environnement', 'https://www.vision-environnement.com/', 'visionenv', r => `https://visionenvironnement.quanteec.com/embeded/embeded.html?uuid=${r}&type=live&analyticsID=visionenvironnement`);
 sources.skaping = manual('Skaping', 'https://www.skaping.com/', 'skaping', r => 'https://www.skaping.com/' + r);
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
