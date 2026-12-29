@@ -108,15 +108,15 @@ export function pageAge(html, now = Date.now()) { // minutes, d'après la date l
   const loc = [...html.matchAll(/\bP(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)\d+\.jpg/g)].map(m => Date.UTC(2000 + +m[1], m[2] - 1, m[3], m[4], m[5]) - (paris(new Date(now)) - now));
   const at = Math.max(...utc, ...loc); return Number.isFinite(at) ? (now - at) / 60000 : null;
 }
-async function freshPage(c) {
+async function freshPage(c, retry = 1) {
   try {
-    const r = await fetch(c.url, { headers: { 'user-agent': 'cam-map-builder/1.0' }, signal: AbortSignal.timeout(20000) }); if (!r.ok) { r.body?.cancel(); return 'erreur ' + r.status; }
+    const r = await fetch(c.url, { headers: { 'user-agent': 'cam-map-builder/1.0' }, signal: AbortSignal.timeout(45000) }); if (!r.ok) { r.body?.cancel(); return 'erreur ' + r.status; }
     const a = pageAge(await r.text()); return a === null ? 'sans date' : a < -60 ? 'date incohérente' : a < 1440 ? 'ok' : 'image ancienne';
-  } catch { return 'pas de réponse'; }
+  } catch { return retry ? freshPage(c, 0) : 'pas de réponse'; }
 }
 const network = (key, name, url, licence) => ({ name, url, licence, async get() {
   const todo = JSON.parse(fs.readFileSync(new URL('../data-src/reseaux.json', import.meta.url))).webcams.filter(w => w.net === key), keep = [], stats = {};
-  await Promise.all(Array.from({ length: 6 }, async () => { for (let c; (c = todo.shift());) {
+  await Promise.all(Array.from({ length: key === 'meteocentre' ? 2 : 6 }, async () => { for (let c; (c = todo.shift());) {
     const s = await (c.page ? freshPage(c) : fresh(c, 24, 1000)); stats[s] = (stats[s] ?? 0) + 1;
     if (s === 'ok') { const { net, test, page, ...x } = c; keep.push({ direct: false, ...x, kind: 'link' }); }
   } }));

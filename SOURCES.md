@@ -2,6 +2,12 @@
 
 Analyse du 29/12/2026. **Depuis, SpotAiR a été ajouté en liens directs** (lot 1) ; les chiffres « appli actuelle » datent d'avant cet ajout.
 
+**Lot 2 (29/12/2026) :** ajout en liens de Vision-Environnement, Viewsurf, Météo Centre, Metz et l'aérodrome d'Alençon.
+- Vision-Environnement : 685 webcams françaises listées. Exclues : les rediffusions de caméras routières, les flux arrêtés (41, dont certains montrent une image vieille de plus d'un an recopiée chaque heure), les directs YouTube arrêtés (28) et celles dont la date est invérifiable (68).
+- Viewsurf : 307 pages listées. Exclues : trafic routier, étranger, outre-mer et images de plus de 24 h.
+- Infoclimat a un annuaire de webcams, mais son site refuse les robots : non lu, à demander par mail.
+- Lieux couverts, gares, RER, centres commerciaux : aucune webcam publiée trouvée à l'intérieur. La vidéosurveillance est exclue. La « Railcam » de Lyon-Perrache et la webcam SkylineWebcams du Trocadéro sont arrêtées.
+
 **Résultat du lot 1 (mesuré à la publication) :** 1088 liens valides sur 1108 testés (98 %), 1 067 caméras ajoutées après retrait des doublons, 1 417 au total. Communes ayant une caméra à moins de 10 km : environ 23 % (12,4 % avant), ou 22 % sans les caméras Fripon, qui ne montrent que le ciel. Une source n'est dite « testée » que si ses images ont été appelées pour de vrai.
 
 ## L'essentiel
