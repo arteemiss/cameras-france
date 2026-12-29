@@ -1,4 +1,4 @@
-import { nearest, parseCoords, fmtKm, safeUrl, age } from './core.js';
+import { nearest, parseCoords, fmtKm, safeUrl, age } from './core.js?v=dev';
 const $ = id => document.getElementById(id), L = window.L;
 const el = (t, props = {}, ...kids) => { const e = Object.assign(document.createElement(t), props); e.append(...kids.filter(Boolean)); return e; };
 let cams = [], srcs = {}, place = null, shown = [], run = 0;
@@ -12,7 +12,7 @@ const windyKey = () => { try { return localStorage.getItem('windyKey') || ''; } 
 async function windy(p, radius, key = windyKey()) {
   if (!key) return [];
   const u = `https://api.windy.com/webcams/api/v3/webcams?nearby=${p.lat},${p.lon},${radius}&limit=50&include=images,location,player,urls&lang=fr`;
-  const r = await fetch(u, { headers: { 'x-windy-api-key': key } });
+  const r = await fetch(u, { headers: { 'x-windy-api-key': key }, signal: AbortSignal.timeout(12000) });
   if (!r.ok) throw new Error([401, 403].includes(r.status) ? 'clé refusée' : `erreur ${r.status}`);
   return (await r.json()).webcams.filter(w => w.status === 'active' && w.location).map(w => ({ id: 'windy-' + w.webcamId, name: w.title, lat: w.location.latitude, lon: w.location.longitude, kind: 'image', url: w.images?.current?.preview, page: w.urls?.detail, at: w.lastUpdatedOn, source: 'windy' }));
 }
@@ -102,18 +102,19 @@ $('search').onsubmit = async e => {
 $('wk').value = windyKey();
 $('windy').onsubmit = async e => {
   e.preventDefault();
-  const key = $('wk').value.trim(), say = t => { $('wmsg').textContent = t; }, b = $('windy').querySelector('button');
+  const key = $('wk').value.trim(), say = t => { $('wmsg').textContent = t; $('wmsg').scrollIntoView({ block: 'center' }); }, b = $('windy').querySelector('button');
+  if (/[^\x21-\x7e]/.test(key)) return say('✗ Clé non enregistrée : elle contient un espace ou un caractère inattendu. Recopie-la depuis Windy.');
   $('wk').blur();
   try { key ? localStorage.setItem('windyKey', key) : localStorage.removeItem('windyKey'); } catch { return say("Ce navigateur refuse d'enregistrer la clé (navigation privée ?)."); }
   if (!key) { say('Clé effacée.'); if (place) show(place, false); return; }
   b.disabled = true; say('Clé enregistrée, vérification auprès de Windy…');
   try {
     const n = (await windy(place ?? { lat: 45.7576, lon: 4.8317 }, 50, key)).length;
-    say(`✓ La clé marche : ${n === 50 ? 'au moins 50' : n} webcam${n > 1 ? 's' : ''} Windy à moins de 50 km ${place ? 'de ton lieu' : 'de Lyon (essai)'}. ${place ? 'La liste est à jour.' : 'Choisis maintenant un lieu.'}`);
+    $('wk').value = key; say(`✓ La clé marche : ${n === 50 ? 'au moins 50' : n} webcam${n > 1 ? 's' : ''} Windy à moins de 50 km ${place ? 'de ton lieu' : 'de Lyon (essai)'}. ${place ? 'La liste est à jour.' : 'Choisis maintenant un lieu.'}`);
     if (place) show(place, false);
   } catch (err) {
     // Windy répond aux clés refusées sans en-tête CORS : le navigateur n'y voit qu'un échec réseau (TypeError).
-    say(err.message === 'clé refusée' || (err instanceof TypeError && navigator.onLine) ? "✗ Clé enregistrée, mais Windy n'a pas accepté la demande. Le plus probable : la clé. Vérifie que c'est bien une clé « Webcams » (pas « Map » ni « Point Forecast »). Une clé neuve peut mettre quelques minutes à marcher." : `✗ Clé enregistrée, mais Windy ne répond pas (${err.message}). Réessaie dans un moment.`);
+    say(err.message === 'clé refusée' || (err instanceof TypeError && navigator.onLine) ? "✗ Clé enregistrée, mais Windy n'a pas accepté la demande. Le plus probable : la clé. Vérifie que c'est bien une clé « Webcams » (pas « Map » ni « Point Forecast »). Une clé neuve peut mettre quelques minutes à marcher." : `✗ Clé enregistrée, mais Windy ne répond pas (${err.name === 'TimeoutError' ? 'pas de réponse après 12 s' : err.message}). Réessaie dans un moment.`);
   } finally { b.disabled = false; }
 };
 try {

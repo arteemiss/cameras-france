@@ -17,6 +17,8 @@ jobs:
         with: { node-version: 22 }
       - run: node --test
       - run: node scripts/collect.mjs
+      - name: Numéroter les fichiers pour éviter les vieilles versions en cache
+        run: sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g; s/Version dev/Version ${GITHUB_SHA::7}/" public/index.html public/app.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: public }

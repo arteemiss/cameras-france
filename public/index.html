@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <title>Caméras publiques de France</title>
-<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"></head>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=dev"></head>
 <body>
 <main>
 <section id="top">
@@ -17,10 +17,17 @@
  <p id="note" hidden></p>
  <div id="list"></div>
  <details id="src"><summary>Sources et réglages</summary>
-  <p id="meta"></p><ul id="sources"></ul>
-  <form id="windy"><label for="wk">Clé Windy Webcams (facultative, gardée sur cet appareil uniquement)</label><div class="row"><input id="wk" type="password" autocomplete="off"><button>Enregistrer</button></div><p id="wmsg" role="status"></p></form>
+  <p id="meta"></p><p id="ver">Version dev</p><ul id="sources"></ul>
+  <form id="windy"><label for="wk">Clé Windy Webcams (facultative, gardée sur cet appareil uniquement)</label><p id="wmsg" role="status"></p><div class="row"><input id="wk" type="password" autocomplete="off"><button>Enregistrer</button></div></form>
  </details>
 </section>
 </main>
-<script src="vendor/leaflet.js"></script><script type="module" src="app.js"></script>
+<script>
+// Toute panne de l'appli doit se voir, y compris si un fichier ne se charge pas.
+let enPanne='';function panne(m){enPanne=m;for(const i of ['status','wmsg']){const e=document.getElementById(i);if(e)e.textContent="L'appli a un problème : "+m+". Recharge la page.";}}
+addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT')panne('un fichier ne se charge pas');else if(e.message)panne(e.message);},true);
+addEventListener('unhandledrejection',e=>panne(e.reason&&e.reason.message||'erreur inconnue'));
+document.getElementById('windy').addEventListener('submit',e=>{e.preventDefault();enPanne?panne(enPanne):document.getElementById('wmsg').textContent='Vérification…';});
+</script>
+<script src="vendor/leaflet.js"></script><script type="module" src="app.js?v=dev"></script>
 </body></html>
