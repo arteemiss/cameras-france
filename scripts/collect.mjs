@@ -73,7 +73,6 @@ sources.inforoute05 = { name: 'Inforoute Hautes-Alpes', url: 'https://www.inforo
     return { id, name: names[id] ?? c.libelle.replace(/\s+/g, ' ').trim(), lat, lon, kind: 'link', direct: true, url: u.href };
   }))).filter(Boolean);
 } };
-sources.visionenv = manual('Vision-Environnement', 'https://www.vision-environnement.com/', 'visionenv', r => `https://visionenvironnement.quanteec.com/embeded/embeded.html?uuid=${r}&type=live&analyticsID=visionenvironnement`);
 sources.skaping = manual('Skaping', 'https://www.skaping.com/', 'skaping', r => 'https://www.skaping.com/' + r);
 
 // SpotAiR : positions et liens sous ODbL. La liste est un relevé fixe tant que nous n'avons pas de clé d'API ; chaque image est testée à chaque collecte.
@@ -81,7 +80,7 @@ export const paris = (d = new Date()) => Date.parse(d.toLocaleString('sv-SE', { 
 export function pathAge(url, now = paris()) { // minutes, d'après .../2026/12/29/large/13-10.jpg (heure de Paris)
   const m = url?.match(/\/(\d{4})\/(\d\d)\/(\d\d)\/(?:.*\/)?(\d\d)-(\d\d)\.\w+$/); return m ? (now - Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5])) / 60000 : null;
 }
-async function fresh(c) {
+async function fresh(c, maxH = 48, min = 5000) { // une image de nuit, presque noire, peut peser moins de 2 Ko
   const h = { 'user-agent': 'cam-map-builder/1.0' }, signal = AbortSignal.timeout(15000);
   try {
     if (c.test?.includes('//api.skaping.com/')) {
@@ -91,8 +90,8 @@ async function fresh(c) {
     const r = await fetch(c.test ?? c.url, { headers: h, signal });
     if (!r.ok) { r.body?.cancel(); return 'erreur ' + r.status; }
     if (!r.headers.get('content-type')?.startsWith('image/')) { r.body?.cancel(); return "pas une image"; }
-    const at = Date.parse(r.headers.get('last-modified') ?? ''); if (Date.now() - at > 48 * 3600e3) { r.body?.cancel(); return 'image ancienne'; }
-    return (await r.arrayBuffer()).byteLength < 5000 ? 'image vide' : 'ok';
+    const at = Date.parse(r.headers.get('last-modified') ?? ''); if (Date.now() - at > maxH * 3600e3) { r.body?.cancel(); return 'image ancienne'; }
+    return (await r.arrayBuffer()).byteLength < min ? 'image vide' : 'ok';
   } catch { return 'pas de réponse'; }
 }
 sources.spotair = { name: 'SpotAiR Webcams Database', url: 'https://webcams.spotair.mobi/legal.php', licence: 'positions et liens sous licence ODbL, images à leurs exploitants', async get() {
@@ -103,6 +102,30 @@ sources.spotair = { name: 'SpotAiR Webcams Database', url: 'https://webcams.spot
   } }));
   console.log('spotair, tests :', JSON.stringify(stats)); return keep.sort((a, b) => a.id - b.id);
 } };
+// Vision-Environnement, Viewsurf, Météo Centre et quelques diffuseurs isolés : liens relevés à la main, chacun testé à chaque collecte.
+export function pageAge(html, now = Date.now()) { // minutes, d'après la date la plus récente citée par le lecteur de la page
+  const utc = [...html.matchAll(/(?:media_|tsp=)(\d{10})(?!\d)/g)].map(m => m[1] * 1000);
+  const loc = [...html.matchAll(/\bP(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)\d+\.jpg/g)].map(m => Date.UTC(2000 + +m[1], m[2] - 1, m[3], m[4], m[5]) - (paris(new Date(now)) - now));
+  const at = Math.max(...utc, ...loc); return Number.isFinite(at) ? (now - at) / 60000 : null;
+}
+async function freshPage(c) {
+  try {
+    const r = await fetch(c.url, { headers: { 'user-agent': 'cam-map-builder/1.0' }, signal: AbortSignal.timeout(20000) }); if (!r.ok) { r.body?.cancel(); return 'erreur ' + r.status; }
+    const a = pageAge(await r.text()); return a === null ? 'sans date' : a < -60 ? 'date incohérente' : a < 1440 ? 'ok' : 'image ancienne';
+  } catch { return 'pas de réponse'; }
+}
+const network = (key, name, url, licence) => ({ name, url, licence, async get() {
+  const todo = JSON.parse(fs.readFileSync(new URL('../data-src/reseaux.json', import.meta.url))).webcams.filter(w => w.net === key), keep = [], stats = {};
+  await Promise.all(Array.from({ length: 6 }, async () => { for (let c; (c = todo.shift());) {
+    const s = await (c.page ? freshPage(c) : fresh(c, 24, 1000)); stats[s] = (stats[s] ?? 0) + 1;
+    if (s === 'ok') { const { net, test, page, ...x } = c; keep.push({ direct: false, ...x, kind: 'link' }); }
+  } }));
+  console.log(key + ', tests :', JSON.stringify(stats)); return keep.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+} });
+sources.visionenv = network('visionenv', 'Vision-Environnement', 'https://www.vision-environnement.com/', 'lien vers le lecteur, reproduction sur accord écrit');
+sources.viewsurf = network('viewsurf', 'Viewsurf', 'https://viewsurf.com/', 'lien vers la page, reproduction sur accord');
+sources.meteocentre = network('meteocentre', 'Météo Centre - Val de Loire', 'https://www.meteo-centre.fr/', 'lien vers la page de la webcam');
+sources.divers = network('divers', 'Villes et clubs', 'https://github.com/arteemiss/cameras-france/blob/main/SOURCES.md', "lien vers l'image de l'exploitant");
 export const pageKey = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/(video|live)?\/?$/, '').replace(/\/(video|live)$/, '').toLowerCase();
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

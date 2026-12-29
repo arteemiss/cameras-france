@@ -18,3 +18,9 @@ test('âge et doublons des pages Skaping', async () => {
   assert.equal(pathAge('https://x.net/a.jpg'), null);
   assert.equal(pageKey('https://www.skaping.com/orleans/quais-de-loire/video'), pageKey('https://www.skaping.com/Orleans/quais-de-loire/'));
 });
+test('date lue dans la page du lecteur', async () => {
+  const { pageAge } = await import('../scripts/collect.mjs'), now = Date.UTC(2026, 11, 29, 18, 50);
+  assert.equal(pageAge('<div data-source="x/media_1798568700_tn.jpg">', 1798569000e3), 5);
+  assert.equal(pageAge('/webcam/a/20261229/images/P26122919461910.jpg', now), 4); // 19 h 46 à Paris
+  assert.equal(pageAge('rien'), null);
+});

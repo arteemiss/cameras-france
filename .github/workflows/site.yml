@@ -1,7 +1,7 @@
 name: Mettre à jour et publier
 on:
   push: { branches: [main] }
-  schedule: [{ cron: '17 4 * * *' }]
+  schedule: [{ cron: '17 11 * * *' }]
   workflow_dispatch:
   public:
 permissions: { contents: read, pages: write, id-token: write }

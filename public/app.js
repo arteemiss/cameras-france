@@ -33,7 +33,7 @@ function view(c) {
   const url = safeUrl(c.url), page = safeUrl(c.page);
   if (c.source === 'loire' && !url) return none('Aucune info : image indisponible');
   if (!url || (c.kind === 'image' && url.startsWith('http:') && location.protocol === 'https:')) return none("Image visible uniquement sur le site de l'exploitant");
-  if (c.kind === 'link') return el('a', { className: 'v none', href: url, target: '_blank', rel: 'noopener noreferrer' }, el('span', { textContent: c.direct ? (/\.(mp4|webm)$/i.test(new URL(url).pathname) ? 'Voir la vidéo ↗' : "Voir l'image ↗") : 'Ouvrir le lecteur de la webcam ↗' }), el('small', { textContent: c.direct ? "S'ouvre directement" : "L'image est en grand sur la page" }));
+  if (c.kind === 'link') return el('a', { className: 'v none', href: url, target: '_blank', rel: 'noopener noreferrer' }, el('span', { textContent: c.direct ? (/\.(mp4|webm)$/i.test(new URL(url).pathname) ? 'Voir la vidéo ↗' : "Voir l'image ↗") : 'Ouvrir le lecteur de la webcam ↗' }), el('small', { textContent: c.direct ? "S'ouvre directement" : c.source === 'meteocentre' ? "L'image est un peu plus bas dans la page" : "L'image est en grand sur la page" }));
   const player = safeUrl(c.player);
   const src = c.source === 'windy' ? url : url + (url.includes('?') ? '&' : '?') + '_=' + Math.floor(Date.now() / 60000);
   const i = el('img', { className: 'v', alt: `Vue de la caméra ${c.name}`, loading: 'lazy', onerror() { this.replaceWith(none('Aucune info : image indisponible')); } });

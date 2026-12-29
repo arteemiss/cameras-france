@@ -20,6 +20,7 @@ L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre util
 - Sans caméra ou sans image : « aucune info ». Ne jamais laisser croire que la zone est libre.
 - N'ajouter une source que si ses liens ont été testés et mènent droit à une image, une vidéo ou un lecteur.
 - Signaler les positions approximatives.
+- Ne jamais reprendre la vidéosurveillance (gares, RER, centres commerciaux, rues), même accessible.
 - Écarter une caméra servie par une adresse personnelle (IP brute, DNS dynamique) : rien ne prouve qu'elle est publiée volontairement.
 - Ne pas relire la base SpotAiR automatiquement sans clé d'API. Avec une clé : une lecture par jour au plus.
 - Aucune clé secrète dans le code : la clé Windy reste sur l'appareil.
@@ -32,7 +33,10 @@ L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre util
 | Loire-Atlantique | 5 | Licence Ouverte 2.0 | Image | Testé |
 | Orléans Métropole | 6 | Liste en Licence Ouverte 2.0 ; images hébergées par Skaping, droits à confirmer | Lien vers le lecteur Skaping | Pages testées ; les 10 caméras de déchetteries répondent 404 et sont retirées |
 | Inforoute 05 (Hautes-Alpes) | 49 à 50 | Non trouvées | Lien direct vers l'image | 76 caméras testées : 49 montrent une image, 27 répondent « Non autorisé » et sont écartées. Contrôle refait chaque jour |
-| Vision-Environnement | 1 | Non trouvées, contact : exploitant | Lien vers le lecteur en direct | Testé |
+| [Vision-Environnement](https://www.vision-environnement.com/livecams/mentions-legales.php) | environ 245 | Reproduction, intégration et extraction d'images sur accord écrit ; rien contre les liens | Lien vers le lecteur plein écran | Relevé du 29/12/2026. Date de l'image contrôlée à chaque collecte ; flux arrêtés écartés |
+| [Viewsurf](https://viewsurf.com/mentions-legales) | environ 145 | Reproduction sur accord ; rien contre les liens | Lien vers la page de la webcam | Date de la dernière vidéo contrôlée à chaque collecte. Positions approximatives |
+| [Météo Centre - Val de Loire](https://www.meteo-centre.fr/mentions-legales) | environ 26 | Tous droits réservés ; rien contre les liens | Lien vers la page de la webcam | Date de la dernière image contrôlée à chaque collecte |
+| Villes et clubs (Metz, aéroclub d'Alençon, SolarCam) | 5 | Tous droits réservés ou non précisé | Lien direct vers l'image | Date contrôlée à chaque collecte |
 | Skaping | 16 | Tous droits réservés ; diffusion sur un autre site à demander à Skaping | Lien vers le lecteur | Pages testées |
 | [SpotAiR Webcams Database](https://webcams.spotair.mobi/legal.php) | nombre variable, voir l'appli | Positions et liens sous [ODbL 1.0](http://opendatacommons.org/licenses/odbl/1.0/) ; images à leurs exploitants (Skaping, Trinum, Cam-Aéro, Fripon, clubs, communes) | Lien direct vers l'image ou le lecteur | Relevé fixe du 29/12/2026 (`data-src/spotair.json`, redistribué sous ODbL). Chaque image est testée à chaque collecte, seules les récentes sont gardées |
 | Windy | selon le lieu | Clé gratuite, mention et lien obligatoires, images valables 10 min | Image, et lecteur Windy pour agrandir | Clé testée en réel ; agrandissement testé en simulation |
