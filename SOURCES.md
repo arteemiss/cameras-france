@@ -8,7 +8,7 @@ Analyse du 29/12/2026. **Depuis, SpotAiR a été ajouté en liens directs** (lot
 - Infoclimat a un annuaire de webcams, mais son site refuse les robots : non lu, à demander par mail.
 - Lieux couverts, gares, RER, centres commerciaux : aucune webcam publiée trouvée à l'intérieur. La vidéosurveillance est exclue. La « Railcam » de Lyon-Perrache et la webcam SkylineWebcams du Trocadéro sont arrêtées.
 
-**Lot 3 (29/12/2026, soir) : d'autres types d'endroits.** Environ 310 caméras de plus. Communes ayant une caméra à moins de 10 km : 30,2 % (27,8 % avant) ; à 5 km, 11,3 % ; à 20 km, 65,4 %.
+**Lot 3 (29/12/2026, soir) : d'autres types d'endroits.** 331 caméras ajoutées et 28 retirées, 2 137 au total. Communes ayant une caméra à moins de 10 km : 30,2 % (27,8 % avant) ; à 5 km, 11,3 % ; à 20 km, 65,4 %.
 
 | Type d'endroit | Résultat | Suite |
 |---|---|---|
@@ -25,7 +25,7 @@ Analyse du 29/12/2026. **Depuis, SpotAiR a été ajouté en liens directs** (lot
 | SkylineWebcams | Liens vers leurs pages permis, lecture automatique interdite | Non ajouté : fraîcheur invérifiable |
 | Chantiers, Part-Dieu, Grand Paris Express, ports de Calais et Boulogne, bacs de Seine et de Gironde | Aucune webcam publique en service trouvée | |
 
-**Erreur corrigée dans ce lot :** le contrôle de date des pages Viewsurf lisait aussi les vignettes des webcams voisines. Une quinzaine de webcams arrêtées, parfois depuis des années, étaient donc affichées comme à jour. Elles sont retirées, et un test automatique couvre ce cas.
+**Erreur corrigée dans ce lot :** le contrôle de date des pages Viewsurf lisait aussi les vignettes des webcams voisines. Des webcams arrêtées, parfois depuis des années, étaient donc affichées comme à jour. 28 webcams arrêtées ou sans date vérifiable sont retirées, et un test automatique couvre ce cas.
 
 **Résultat du lot 1 (mesuré à la publication) :** 1088 liens valides sur 1108 testés (98 %), 1 067 caméras ajoutées après retrait des doublons, 1 417 au total. Communes ayant une caméra à moins de 10 km : environ 23 % (12,4 % avant), ou 22 % sans les caméras Fripon, qui ne montrent que le ciel. Une source n'est dite « testée » que si ses images ont été appelées pour de vrai.
 

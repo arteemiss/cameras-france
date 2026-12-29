@@ -50,7 +50,7 @@ function card(c, n) {
   const e = el('article', { id: 'c' + n }, view(c), el('div', { className: 'b' },
     el('h2', { textContent: `${n}. ${c.name}` }),
     el('p', { textContent: `${fmtKm(c.d)}${c.approx ? ', position approximative' : ''}` }),
-    el('p', { textContent: a ? `Mise à jour ${a}` : "Heure de l'image non donnée par la source" }),
+    el('p', { textContent: a ? `Mise à jour ${a}` : c.note ?? "Heure de l'image non donnée par la source" }),
     el('p', {}, 'Source : ' + s.name + (c.by ? ` (${c.by})` : ''), page && ' · ', page && el('a', { href: page, target: '_blank', rel: 'noopener noreferrer', textContent: 'Ouvrir le site' }))));
   return e;
 }

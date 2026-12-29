@@ -133,8 +133,10 @@ const network = (key, name, url, licence) => ({ name, url, licence, async get() 
   await Promise.all(Array.from({ length: key === 'meteocentre' ? 1 : 6 }, async () => { for (let c; (c = todo.shift());) {
     if (key === 'meteocentre') await new Promise(k => setTimeout(k, 6000)); // petit site associatif : une page toutes les 6 s
     const s = await (c.page ? freshPage(c) : fresh(c, 24, c.min ?? 1000)); stats[s] = (stats[s] ?? 0) + 1;
-    if (s !== 'ok') console.log(`  écartée (${s}) :`, c.name);
-    if (s === 'ok') { const { net: _, test, page, min, ...x } = c; keep.push({ direct: false, ...x, kind: 'link' }); }
+    if (s !== 'ok') console.log(`  ${c.stamped && s === 'pas de réponse' ? 'gardée, non contrôlée' : 'écartée'} (${s}) :`, c.name);
+    const { net: _, test, page, min, stamped, ...x } = c;
+    if (s === 'ok') keep.push({ direct: false, ...x, kind: 'link' });
+    else if (stamped && s === 'pas de réponse') keep.push({ direct: false, ...x, kind: 'link', note: "Non contrôlée aujourd'hui : regarde l'heure inscrite sur l'image" }); // le site ne répond pas à notre robot, mais l'image porte sa date
   } }));
   console.log(key + ', tests :', JSON.stringify(stats)); return keep.sort((a, b) => String(a.id).localeCompare(String(b.id)));
 } });
