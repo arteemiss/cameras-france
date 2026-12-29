@@ -25,7 +25,7 @@ L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre util
 ## Sources
 | Source | Caméras au 29/12/2026 | Conditions | Affichage | État |
 |---|---|---|---|---|
-| Bison Futé (État, autoroutes) | 259 | Reproduction interdite sans accord, liens autorisés | Lien direct vers la vidéo | Liste lue, 5 fichiers testés |
+| Bison Futé (État, autoroutes) | 259 | Reproduction interdite sans accord, liens autorisés | Lien direct vers la vidéo | Les 259 liens testés : 224 vidéos et 35 images, toutes datées du jour |
 | Métropole de Lyon | 15 | Licence Ouverte 2.0 | Image | Testé |
 | Loire-Atlantique | 5 | Licence Ouverte 2.0 | Image | Testé |
 | Orléans Métropole | 6 | Liste en Licence Ouverte 2.0 | Lien vers le lecteur Skaping | Pages testées ; les 10 caméras de déchetteries répondent 404 et sont retirées |
