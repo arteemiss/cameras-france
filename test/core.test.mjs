@@ -12,3 +12,9 @@ test('coordonnées', () => { assert.deepEqual(parseCoords('45.76, 4.83'), { lat:
 test('url et âge', () => { assert.equal(safeUrl('javascript:alert(1)'), null); assert.equal(age('x'), null); assert.equal(age(new Date(0).toISOString(), 5 * 60000), 'il y a 5 min'); assert.equal(fmtKm(.25), '250 m'); });
 import { lambert93 } from '../scripts/collect.mjs';
 test('Lambert 93', () => { const p = lambert93(652381.02, 6862047.02); assert.ok(distKm(p, { lat: 48.8583, lon: 2.3509 }) < 1.5, JSON.stringify(p)); assert.ok(distKm(lambert93(700000, 6600000), { lat: 46.5, lon: 3 }) < .001); });
+test('âge et doublons des pages Skaping', async () => {
+  const { pathAge, pageKey } = await import('../scripts/collect.mjs');
+  assert.equal(pathAge('https://x.net/a/2026/12/29/large/13-10.jpg', Date.UTC(2026, 11, 29, 13, 40)), 30);
+  assert.equal(pathAge('https://x.net/a.jpg'), null);
+  assert.equal(pageKey('https://www.skaping.com/orleans/quais-de-loire/video'), pageKey('https://www.skaping.com/Orleans/quais-de-loire/'));
+});

@@ -1,6 +1,6 @@
 # Inventaire des sources de caméras en France métropolitaine
 
-Analyse du 29/12/2026. **Rien de cet inventaire n'a encore été ajouté à l'appli.** Une source n'est dite « testée » que si ses images ont été appelées pour de vrai.
+Analyse du 29/12/2026. **Depuis, SpotAiR a été ajouté en liens directs** (lot 1) ; les chiffres « appli actuelle » datent d'avant cet ajout. Une source n'est dite « testée » que si ses images ont été appelées pour de vrai.
 
 ## L'essentiel
 - **La base SpotAiR est la meilleure piste.** Elle recense 1 137 webcams actives avec leur position, dont 1 113 absentes de l'appli. L'appli passerait de 353 à environ 1 466 caméras.

@@ -22,6 +22,7 @@ async function geocode(q, dep) {
 // Un lien mort (404, 410) est retiré ; un site qui ne répond pas est gardé, la panne peut être passagère.
 async function alive(url) {
   let r; try { r = await fetch(url, { signal: AbortSignal.timeout(12000) }); r.body?.cancel(); } catch { return url; }
+  if (r.url.includes('archives=')) throw new Error(`webcam arrêtée, page d'archives : ${url}`); // Skaping renvoie vers une vieille image
   if ([404, 410].includes(r.status)) throw new Error(`lien mort : ${url}`);
   return url;
 }
@@ -75,12 +76,43 @@ sources.inforoute05 = { name: 'Inforoute Hautes-Alpes', url: 'https://www.inforo
 sources.visionenv = manual('Vision-Environnement', 'https://www.vision-environnement.com/', 'visionenv', r => `https://visionenvironnement.quanteec.com/embeded/embeded.html?uuid=${r}&type=live&analyticsID=visionenvironnement`);
 sources.skaping = manual('Skaping', 'https://www.skaping.com/', 'skaping', r => 'https://www.skaping.com/' + r);
 
+// SpotAiR : positions et liens sous ODbL. La liste est un relevé fixe tant que nous n'avons pas de clé d'API ; chaque image est testée à chaque collecte.
+export const paris = (d = new Date()) => Date.parse(d.toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).replace(' ', 'T') + 'Z');
+export function pathAge(url, now = paris()) { // minutes, d'après .../2026/12/29/large/13-10.jpg (heure de Paris)
+  const m = url?.match(/\/(\d{4})\/(\d\d)\/(\d\d)\/(?:.*\/)?(\d\d)-(\d\d)\.\w+$/); return m ? (now - Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5])) / 60000 : null;
+}
+async function fresh(c) {
+  const h = { 'user-agent': 'cam-map-builder/1.0' }, signal = AbortSignal.timeout(15000);
+  try {
+    if (c.test?.includes('//api.skaping.com/')) {
+      const r = await fetch(c.test, { headers: h, signal, redirect: 'manual' }), a = pathAge(r.headers.get('location')); r.body?.cancel();
+      return a === null ? 'sans date' : a < 1440 ? 'ok' : 'image ancienne';
+    }
+    const r = await fetch(c.test ?? c.url, { headers: h, signal });
+    if (!r.ok) { r.body?.cancel(); return 'erreur ' + r.status; }
+    if (!r.headers.get('content-type')?.startsWith('image/')) { r.body?.cancel(); return "pas une image"; }
+    const at = Date.parse(r.headers.get('last-modified') ?? ''); if (Date.now() - at > 48 * 3600e3) { r.body?.cancel(); return 'image ancienne'; }
+    return (await r.arrayBuffer()).byteLength < 5000 ? 'image vide' : 'ok';
+  } catch { return 'pas de réponse'; }
+}
+sources.spotair = { name: 'SpotAiR Webcams Database', url: 'https://webcams.spotair.mobi/legal.php', licence: 'positions et liens sous licence ODbL, images à leurs exploitants', async get() {
+  const list = JSON.parse(fs.readFileSync(new URL('../data-src/spotair.json', import.meta.url))).webcams, todo = [...list], keep = [], stats = {};
+  await Promise.all(Array.from({ length: 12 }, async () => { for (let c; (c = todo.shift());) {
+    const s = await fresh(c); (stats[c.by] ??= {})[s] = (stats[c.by][s] ?? 0) + 1;
+    if (s === 'ok') { const { test, ...x } = c; keep.push({ ...x, kind: 'link', direct: !test }); }
+  } }));
+  console.log('spotair, tests :', JSON.stringify(stats)); return keep.sort((a, b) => a.id - b.id);
+} };
+export const pageKey = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/(video|live)?\/?$/, '').replace(/\/(video|live)$/, '').toLowerCase();
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const old = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT)) : { cameras: [], sources: {} }, res = { generated: new Date().toISOString(), sources: {}, cameras: [] };
   const got = await Promise.all(Object.entries(sources).map(async ([k, s]) => {
     try { const c = (await s.get()).filter(x => x.lat > 41 && x.lat < 51.5 && x.lon > -5.5 && x.lon < 10); if (!c.length) throw new Error('vide'); return [k, s, c.map(x => ({ ...x, id: `${k}-${x.id}`, source: k }))]; }
     catch (e) { console.warn(`${k} : ${e.message}, liste précédente conservée`); return [k, s, old.cameras.filter(x => x.source === k)]; }
   }));
+  const seen = new Set(got.filter(([k]) => k !== 'spotair').flatMap(([, , c]) => c.map(x => pageKey(x.url ?? ''))));
+  for (const g of got) if (g[0] === 'spotair') g[2] = g[2].filter(x => !seen.has(pageKey(x.url)));
   for (const [k, { name, url, licence }, c] of got) { res.sources[k] = { name, url, licence, count: c.length }; res.cameras.push(...c); console.log(k, c.length); }
   if (!res.cameras.length) process.exit(1);
   fs.writeFileSync(OUT, JSON.stringify(res)); console.log('total', res.cameras.length);

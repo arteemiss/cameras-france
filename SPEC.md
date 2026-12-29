@@ -20,6 +20,8 @@ L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre util
 - Sans caméra ou sans image : « aucune info ». Ne jamais laisser croire que la zone est libre.
 - N'ajouter une source que si ses liens ont été testés et mènent droit à une image, une vidéo ou un lecteur.
 - Signaler les positions approximatives.
+- Écarter une caméra servie par une adresse personnelle (IP brute, DNS dynamique) : rien ne prouve qu'elle est publiée volontairement.
+- Ne pas relire la base SpotAiR automatiquement sans clé d'API. Avec une clé : une lecture par jour au plus.
 - Aucune clé secrète dans le code : la clé Windy reste sur l'appareil.
 
 ## Sources
@@ -32,6 +34,7 @@ L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre util
 | Inforoute 05 (Hautes-Alpes) | 49 à 50 | Non trouvées | Lien direct vers l'image | 76 caméras testées : 49 montrent une image, 27 répondent « Non autorisé » et sont écartées. Contrôle refait chaque jour |
 | Vision-Environnement | 1 | Non trouvées, contact : exploitant | Lien vers le lecteur en direct | Testé |
 | Skaping | 16 | Tous droits réservés ; diffusion sur un autre site à demander à Skaping | Lien vers le lecteur | Pages testées |
+| [SpotAiR Webcams Database](https://webcams.spotair.mobi/legal.php) | nombre variable, voir l'appli | Positions et liens sous [ODbL 1.0](http://opendatacommons.org/licenses/odbl/1.0/) ; images à leurs exploitants (Skaping, Trinum, Cam-Aéro, Fripon, clubs, communes) | Lien direct vers l'image ou le lecteur | Relevé fixe du 29/12/2026 (`data-src/spotair.json`, redistribué sous ODbL). Chaque image est testée à chaque collecte, seules les récentes sont gardées |
 | Windy | selon le lieu | Clé gratuite, mention et lien obligatoires, images valables 10 min | Image, et lecteur Windy pour agrandir | Clé testée en réel ; agrandissement testé en simulation |
 
 Retirée : OpenStreetMap (29/12/2026). Mesure sur 10 agglomérations : 14 liens, dont 7 montrent une image, 4 sont hors-sujet (pharmacie, capteurs de vent) et 3 ne répondent pas ; 3 agglomérations n'ont aucun lien. Sur les 7 bons, 5 étaient déjà dans l'appli et les 2 autres y ont été ajoutés à la main.
