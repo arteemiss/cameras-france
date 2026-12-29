@@ -1,6 +1,8 @@
 # Inventaire des sources de caméras en France métropolitaine
 
-Analyse du 29/12/2026. **Depuis, SpotAiR a été ajouté en liens directs** (lot 1) ; les chiffres « appli actuelle » datent d'avant cet ajout. Une source n'est dite « testée » que si ses images ont été appelées pour de vrai.
+Analyse du 29/12/2026. **Depuis, SpotAiR a été ajouté en liens directs** (lot 1) ; les chiffres « appli actuelle » datent d'avant cet ajout.
+
+**Résultat du lot 1 (mesuré à la publication) :** 1088 liens valides sur 1108 testés (98 %), 1 067 caméras ajoutées après retrait des doublons, 1 417 au total. Communes ayant une caméra à moins de 10 km : environ 23 % (12,4 % avant), ou 22 % sans les caméras Fripon, qui ne montrent que le ciel. Une source n'est dite « testée » que si ses images ont été appelées pour de vrai.
 
 ## L'essentiel
 - **La base SpotAiR est la meilleure piste.** Elle recense 1 137 webcams actives avec leur position, dont 1 113 absentes de l'appli. L'appli passerait de 353 à environ 1 466 caméras.
