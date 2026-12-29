@@ -34,10 +34,15 @@ L'appli est autonome. Elle rejoindra Prep Poser seulement si elle se montre util
 | Orléans Métropole | 6 | Liste en Licence Ouverte 2.0 ; images hébergées par Skaping, droits à confirmer | Lien vers le lecteur Skaping | Pages testées ; les 10 caméras de déchetteries répondent 404 et sont retirées |
 | Inforoute 05 (Hautes-Alpes) | 49 à 50 | Non trouvées | Lien direct vers l'image | 76 caméras testées : 49 montrent une image, 27 répondent « Non autorisé » et sont écartées. Contrôle refait chaque jour |
 | [Vision-Environnement](https://www.vision-environnement.com/livecams/mentions-legales.php) | environ 245 | Reproduction, intégration et extraction d'images sur accord écrit ; rien contre les liens | Lien vers le lecteur plein écran | Relevé du 29/12/2026. Date de l'image contrôlée à chaque collecte ; flux arrêtés écartés |
-| [Viewsurf](https://viewsurf.com/mentions-legales) | environ 145 | Reproduction sur accord ; rien contre les liens | Lien vers la page de la webcam | Date de la dernière vidéo contrôlée à chaque collecte. Positions approximatives |
+| [Viewsurf](https://viewsurf.com/mentions-legales) | environ 140 | Reproduction sur accord ; rien contre les liens | Lien vers la page de la webcam | Date de la dernière vidéo contrôlée à chaque collecte. Corrigé le 29/12/2026 : la date des webcams voisines était prise en compte, et une quinzaine de webcams arrêtées passaient. Positions approximatives |
 | [Météo Centre - Val de Loire](https://www.meteo-centre.fr/mentions-legales) | environ 26 | Tous droits réservés ; rien contre les liens | Lien vers la page de la webcam | Date de la dernière image contrôlée à chaque collecte |
-| Villes et clubs (Metz, aéroclub d'Alençon, SolarCam) | 5 | Tous droits réservés ou non précisé | Lien direct vers l'image | Date contrôlée à chaque collecte |
-| Skaping | 16 | Tous droits réservés ; diffusion sur un autre site à demander à Skaping | Lien vers le lecteur | Pages testées |
+| Villes et clubs (aérodromes, villes, ports, stations météo, SolarCam) | environ 85, dont 50 vues sur 31 aérodromes | Tous droits réservés ou non précisé | Lien direct vers l'image, ou vers le lecteur | Une par une le 29/12/2026, puis à chaque collecte. Date contrôlée quand le site la donne |
+| [Webcam-HD](https://www.webcam-hd.com/) (stations, villages, cols) | 140 | Tous droits réservés | Lien vers le lecteur | 140 sur 140 à jour. Date de l'image contrôlée à chaque collecte. Positions souvent approximatives |
+| [Roundshot](https://www.roundshot.com/) | 13 | Images aux propriétaires des caméras | Lien vers le panorama à 360° | 13 sur 13 à jour, date contrôlée à chaque collecte |
+| [Département de la Drôme](https://inforoutes.ladrome.fr/) | 13 | Liens autorisés | Lien direct vers l'image | 13 sur 13 répondent. Le serveur redate les images : leur âge réel n'est pas vérifiable |
+| [Département des Alpes-Maritimes](https://www.inforoutes06.fr/) | 12 | Reproduction sur demande ; rien contre les liens | Lien direct vers l'image | 12 sur 12 à jour. Positions tirées d'OpenStreetMap (ODbL). 85 autres caméras sans position : à demander |
+| [Luxembourg (CITA)](https://data.public.lu/en/datasets/cita-cameras-autoroute) | 46 | Positions en CC0 ; rien de précisé pour les images | Lien direct vers l'image | Bande de 10 km le long de la frontière. 7 caméras sur 53 affichent « momentanément indisponible » et sont écartées |
+| Skaping | environ 32, en plus de celles de SpotAiR | Tous droits réservés ; diffusion sur un autre site à demander à Skaping | Lien vers le lecteur | Son index public est relu chaque jour : les nouvelles webcams françaises à jour s'ajoutent seules |
 | [SpotAiR Webcams Database](https://webcams.spotair.mobi/legal.php) | nombre variable, voir l'appli | Positions et liens sous [ODbL 1.0](http://opendatacommons.org/licenses/odbl/1.0/) ; images à leurs exploitants (Skaping, Trinum, Cam-Aéro, Fripon, clubs, communes) | Lien direct vers l'image ou le lecteur | Relevé fixe du 29/12/2026 (`data-src/spotair.json`, redistribué sous ODbL). Chaque image est testée à chaque collecte, seules les récentes sont gardées |
 | Windy | selon le lieu | Clé gratuite, mention et lien obligatoires, images valables 10 min | Image, et lecteur Windy pour agrandir | Clé testée en réel ; agrandissement testé en simulation |
 
@@ -47,6 +52,9 @@ Retirée : OpenStreetMap (29/12/2026). Mesure sur 10 agglomérations : 14 liens,
 - Autoroutes : 95 caméras de sociétés concessionnaires sont déjà dans la liste de Bison Futé. Les 12 webcams du site de Sanef y figurent déjà. Vinci interdit la reprise et les liens sans accord écrit. Le site de l'ASFA (autoroutes.fr) n'a pas pu être lu.
 - Isère (itinisere.fr), retirée après relecture : accord écrit exigé, même pour un simple lien. Remise possible dès l'accord.
 - Haute-Savoie (inforoute74.fr) et Hautes-Pyrénées (inforoute.ha-py.fr) : leurs mentions légales exigent un accord préalable, même pour un simple lien.
+- Alpes-de-Haute-Provence (41 caméras), Gard (16), Jura (15), Haute-Loire (20), Lozère (29), Moselle (43) : accord écrit exigé, même pour un simple lien.
+- Corse : le site routier de la collectivité bloque nos accès, on ne le contourne pas. À demander.
+- Ponts d'Oléron et de Ré : le Département a des cartes de caméras, mais pas de lien direct vers chaque image. À demander.
 - Paris, Rennes, Strasbourg, Bordeaux, Toulouse, Grenoble : aucun jeu ouvert d'images de caméras trouvé.
 - Savoie (savoie-route.fr) : site illisible depuis l'outil de collecte (certificat incomplet).
 

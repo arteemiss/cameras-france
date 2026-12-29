@@ -24,3 +24,23 @@ test('date lue dans la page du lecteur', async () => {
   assert.equal(pageAge('/webcam/a/20261229/images/P26122919461910.jpg', now), 4); // 19 h 46 à Paris
   assert.equal(pageAge('rien'), null);
 });
+test('la date est celle de la webcam, pas de ses voisines', async () => {
+  const { pageAge, pathAge } = await import('../scripts/collect.mjs'), now = 1798576800e3; // 29/12/2026 à 21 h 40 à Paris
+  const near = '<figure style="background-image: url(https://x/media_1798576200_tn.jpg)">';
+  assert.equal(pageAge(`poster: "https://x/media_1698220563.jpg" ${near}`, now) > 1e6, true); // arrêtée depuis 2023, voisine en service
+  assert.equal(pageAge(near, now), null);
+  assert.equal(pageAge('<meta property="og:image" content="https://x/a/media_1798576500.jpg" /> "https://x/b/media_1798576740.jpg"', now), 5);
+  assert.equal(pageAge('<iframe src="https://p/embeded.html?uuid=1&type=vod&tz=Europe/Paris&tsp=1798576200&titletext=">', now), 10);
+  assert.equal(pageAge('<iframe src="https://p/embeded.html?uuid=1&type=live&tz=Europe/Paris&tsp=1798576200&titletext=">', now), null);
+  assert.equal(pageAge('https://x/les-rousses_omnibus-20261229T203000Z.jpg', now), 10);
+  assert.equal(pageAge('WebCamS/snap/RLC-510A_00_20261229213500.jpg', now), 5);
+  assert.equal(pathAge('https://x.net/abc/2026-12-29/21-20-00/2026-12-29-21-20-00_thumbnail.jpg', Date.UTC(2026, 11, 29, 21, 40)), 20);
+});
+test('noms et distances des webcams Skaping', async () => {
+  const { plain, away } = await import('../scripts/collect.mjs');
+  assert.equal(plain('Webcam - Le Portel - Plage Centre'), 'Le Portel - Plage Centre');
+  assert.equal(plain('Webcam 360° du col du Galibier  '), 'Col du Galibier');
+  assert.equal(plain('Webcam des Chalets d&#039;Iraty'), "Chalets d'Iraty");
+  assert.equal(plain('Evian - Centre Nautique'), 'Evian - Centre Nautique');
+  assert.ok(Math.abs(away({ lat: 45, lon: 5 }, { lat: 45.001, lon: 5 }) - .1112) < .001);
+});

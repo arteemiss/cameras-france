@@ -8,6 +8,25 @@ Analyse du 29/12/2026. **Depuis, SpotAiR a été ajouté en liens directs** (lot
 - Infoclimat a un annuaire de webcams, mais son site refuse les robots : non lu, à demander par mail.
 - Lieux couverts, gares, RER, centres commerciaux : aucune webcam publiée trouvée à l'intérieur. La vidéosurveillance est exclue. La « Railcam » de Lyon-Perrache et la webcam SkylineWebcams du Trocadéro sont arrêtées.
 
+**Lot 3 (29/12/2026, soir) : d'autres types d'endroits.** Environ 310 caméras de plus. Communes ayant une caméra à moins de 10 km : 30,2 % (27,8 % avant) ; à 5 km, 11,3 % ; à 20 km, 65,4 %.
+
+| Type d'endroit | Résultat | Suite |
+|---|---|---|
+| Aérodromes et aéroclubs | 46 terrains testés, 30 ajoutés (49 vues). Écartés : caméra arrêtée (Vichy, Sedan, Saint-Jean-d'Angély), message de panne (Chambley), page sans image (Guéret, Revel, Belvès...) | Graulhet et Saint-Gaudens ont un lecteur vidéo, image pas encore vue |
+| Stations, villages et cols (Webcam-HD) | 331 webcams lues : 40 arrêtées, 140 ajoutées, le reste déjà présent | Contrôle quotidien |
+| Panoramas à 360° (Roundshot) | 13 ajoutés : Tignes, Avoriaz, Valloire, Valmeinier, Val d'Isère, Roche d'Or | Pas d'annuaire public, à compléter station par station |
+| Skaping | Index public des lecteurs : 17 webcams que SpotAiR n'avait pas | Relu chaque jour |
+| Plages, rivières, Cévennes (SolarCam) | 14 ajoutées | Adresses `solarcam.fr/<nom>/last.jpg`, pas d'annuaire |
+| Villes | Arras, Biarritz, Royan, Clermont-Ferrand, Bordeaux, Arcachon, Sarralbe, Paris (3) | Limoges et L'Aigle : lecteur dont l'image n'est pas vérifiable |
+| Stations météo d'amateurs | 8 ajoutées (Nontron, L'Isle-Jourdain, Deûlémont, Briord...) | L'annuaire de l'association ROMMA en liste 618, à trier |
+| Routes des départements | 8 départements publient 277 caméras ; 25 ajoutées (Drôme, Alpes-Maritimes) | Voir plus bas |
+| Pays voisins | Luxembourg : 46 caméras de la bande frontalière | Pays basque espagnol : positions en CC BY 4.0, mais les images n'ont pas pu être lues |
+| Directs YouTube | Pas de date fiable sur les vignettes, plusieurs directs arrêtés | Abandonné |
+| SkylineWebcams | Liens vers leurs pages permis, lecture automatique interdite | Non ajouté : fraîcheur invérifiable |
+| Chantiers, Part-Dieu, Grand Paris Express, ports de Calais et Boulogne, bacs de Seine et de Gironde | Aucune webcam publique en service trouvée | |
+
+**Erreur corrigée dans ce lot :** le contrôle de date des pages Viewsurf lisait aussi les vignettes des webcams voisines. Une quinzaine de webcams arrêtées, parfois depuis des années, étaient donc affichées comme à jour. Elles sont retirées, et un test automatique couvre ce cas.
+
 **Résultat du lot 1 (mesuré à la publication) :** 1088 liens valides sur 1108 testés (98 %), 1 067 caméras ajoutées après retrait des doublons, 1 417 au total. Communes ayant une caméra à moins de 10 km : environ 23 % (12,4 % avant), ou 22 % sans les caméras Fripon, qui ne montrent que le ciel. Une source n'est dite « testée » que si ses images ont été appelées pour de vrai.
 
 ## L'essentiel
@@ -54,8 +73,14 @@ Le reste de SpotAiR compte 142 caméras nouvelles : clubs de vol libre, communes
 ### Départements et métropoles
 - **Données ouvertes :** 24 recherches sur data.gouv.fr et 3 sur le catalogue Opendatasoft. Seuls Lyon, la Loire-Atlantique, Orléans et Anglet (portail fermé) publient des webcams. Les autres jeux décrivent des caméras de vidéoprotection ou de comptage, sans image publique.
 - **Accord écrit exigé, même pour un lien :** Isère, Haute-Savoie, Hautes-Pyrénées, Doubs et [Alsace](https://inforoute.alsace.eu/mentions-legales.php) (3 pages sur les cols vosgiens). Sauf les Hautes-Pyrénées, ces sites ont les mêmes mentions types, sur le modèle du prestataire Inforoute.
-- **Autres clients d'[Inforoute](https://www.info-route.fr/clients/) :** 04, 12, 14, 21, 30, 31, 39, 42, 48, 63, 76. Présence de webcams et conditions non vérifiées une par une.
-- **Corse :** le site routier de la collectivité refuse notre accès (403). Non vérifié.
+- **Autres sites routiers départementaux, relus le 29/12/2026 :**
+  - liens possibles : Drôme (14 caméras utiles, 13 ajoutées) et Alpes-Maritimes (97 caméras, 12 ajoutées ; les 85 autres n'ont pas de position publiée, demande à faire à contact@departement06.fr) ;
+  - accord écrit exigé, même pour un lien : Alpes-de-Haute-Provence (41), Gard (16), Jura (15), Haute-Loire (20), Lozère (29), Moselle (43), soit 164 caméras ;
+  - pas de caméra sur la carte : 01, 09, 15, 31, 42, 69, 76, 90 ;
+  - non vérifiés : 08, 11, 14, 18, 19, 21, 22, 23, 27, 29, 34, 36, 47, 49, 54, 56, 71, 73, 84, 87, 88. Pyrénées-Atlantiques : accès refusé.
+- **DIR Est :** ses 35 caméras sont déjà dans Bison Futé.
+- **Corse :** le site routier de la collectivité bloque nos accès (403). On ne le contourne pas : demande à faire à comdigitale@isula.corsica.
+- **Oléron et Ré :** le Département de Charente-Maritime publie deux cartes de caméras ([Oléron](https://oleron-info-trafic.fr/), [Ré](https://re-info-trafic.fr/home)), sans adresse directe utilisable par image. À demander.
 - **Montpellier :** 5 vues officielles, hébergées par Viewsurf.
 
 ### Montagne
@@ -69,6 +94,7 @@ Le reste de SpotAiR compte 142 caméras nouvelles : clubs de vol libre, communes
 
 ### Aérodromes
 - Cam-Aéro est le seul réseau trouvé. Il liste 104 caméras avec un code de terrain français, dont 79 à jour.
+- Les autres terrains ont chacun leur webcam, sur le site de l'aéroclub : 30 terrains ajoutés dans le lot 3.
 
 ### Crues et cours d'eau
 - Aucune image publique trouvée sur Vigicrues, ni réseau national de caméras. Il existe des caméras isolées : la Garonne au Bazacle (déjà dans l'appli) et la Loire à Cordemais (tous droits réservés).
