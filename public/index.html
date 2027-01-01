@@ -2,29 +2,93 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#efecd9">
 <title>Caméras publiques de France</title>
-<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=dev"></head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css?v=dev">
+<script>
+// jour / nuit posé avant le premier affichage (pas d'éclair clair la nuit)
+let theme0;try{theme0=localStorage.getItem('theme');}catch{}
+document.documentElement.dataset.theme=theme0==='nuit'||(theme0==='appareil'&&matchMedia('(prefers-color-scheme: dark)').matches)?'nuit':'jour';
+</script></head>
 <body>
-<main>
-<section id="top">
- <form id="search" role="search"><input id="q" type="search" placeholder="Ville, adresse ou 45.76, 4.83" aria-label="Lieu" autocomplete="off"><button>Chercher</button><button type="button" id="gps">Ma position</button></form>
+<header id="top">
+ <form id="search" role="search" autocomplete="off">
+  <i data-i="loupe"></i>
+  <input id="q" type="search" placeholder="Adresse ou coordonnées" aria-label="Adresse ou coordonnées" enterkeyhint="search">
+  <button type="button" id="gps" title="Ma position" aria-label="Ma position"><i data-i="gps"></i></button>
+ </form>
  <ul id="hits" hidden></ul>
- <div id="map" aria-label="Carte des caméras"></div>
+ <div id="strip"><button type="button" id="coordBar" title="Copier les coordonnées"></button><button type="button" id="radiusTag" title="Changer le rayon"></button></div>
+ <div id="panne" class="band" role="alert" hidden></div>
+</header>
+
+<div id="map" role="region" aria-label="Carte des caméras. La liste des plus proches s'affiche dans la fiche."></div>
+<div id="crosshair" aria-hidden="true"></div>
+
+<div id="rail">
+ <button type="button" id="layer"></button>
+ <button type="button" id="zin" class="wide" aria-label="Zoomer"><i data-i="plus"></i></button>
+ <button type="button" id="zout" class="wide" aria-label="Dézoomer"><i data-i="moins"></i></button>
+</div>
+
+<div id="hint"><p>Touchez la carte là où vous voulez poser, ou cherchez un lieu.</p><small id="hintCount"></small></div>
+
+<section id="sheet" aria-label="Caméras proches" hidden>
+ <div id="sheetHead">
+  <span id="stIcon" aria-hidden="true"></span>
+  <div class="vtxt" aria-live="polite"><h1 id="status"></h1><span id="sub"></span></div>
+  <button type="button" id="fold" aria-expanded="true" aria-controls="details" aria-label="Réduire ou agrandir la fiche"><i data-i="bas"></i></button>
+ </div>
+ <div id="details">
+  <p id="warn" class="band" hidden></p>
+  <ul id="list"></ul>
+  <p id="note" class="small"></p>
+ </div>
 </section>
-<section id="panel">
- <div class="row"><label for="radius">Rayon : <output id="rv">10 km</output></label><input id="radius" type="range" min="1" max="50" value="10"><button id="layer" type="button">Vue aérienne</button></div>
- <h1 id="status" aria-live="polite">Choisis un lieu : cherche-le ou touche la carte.</h1>
- <p id="note" hidden></p>
- <div id="list"></div>
- <details id="src"><summary>Sources et réglages</summary>
-  <p id="meta"></p><p id="ver">Version dev</p><ul id="sources"></ul>
-  <form id="windy"><label for="wk">Clé Windy Webcams (facultative, gardée sur cet appareil uniquement)</label><p id="wmsg" role="status"></p><div class="row"><input id="wk" type="password" autocomplete="off"><button>Enregistrer</button></div></form>
- </details>
-</section>
-</main>
+
+<nav id="dock" aria-label="Actions">
+ <button type="button" id="here" class="main"><i data-i="camera"></i><span>Caméras ici</span></button>
+ <button type="button" id="openRadius"><i data-i="cercle"></i><span>Rayon</span></button>
+ <button type="button" id="openSources"><i data-i="liste"></i><span>Sources</span></button>
+ <button type="button" id="openSettings"><i data-i="reglages"></i><span>Réglages</span></button>
+</nav>
+<div id="toast" role="status" hidden></div>
+
+<dialog id="radiusDlg" aria-labelledby="h-r"><form method="dialog">
+ <h2 id="h-r">Rayon de recherche</h2>
+ <div class="body">
+  <label for="radius" class="big">Autour du lieu choisi <output id="rv" for="radius">10 km</output></label>
+  <input id="radius" type="range" min="1" max="50" value="10">
+  <div id="quick"><button type="button">5 km</button><button type="button">10 km</button><button type="button">20 km</button><button type="button">50 km</button></div>
+ </div>
+ <div class="foot"><button value="cancel">Annuler</button><button value="ok" class="primary">Appliquer</button></div>
+</form></dialog>
+
+<dialog id="sourcesDlg" aria-labelledby="h-s"><form method="dialog">
+ <h2 id="h-s">Sources</h2>
+ <div class="body"><p id="meta" class="small"></p><ul id="sources"></ul></div>
+ <div class="foot"><button value="cancel" class="primary">Fermer</button></div>
+</form></dialog>
+
+<dialog id="settingsDlg" aria-labelledby="h-p"><div class="col">
+ <h2 id="h-p">Réglages</h2>
+ <div class="body">
+  <label class="row">Affichage <select id="themeSel"><option value="jour">Jour (beige)</option><option value="nuit">Nuit</option><option value="appareil">Comme l'appareil</option></select></label>
+  <form id="windy">
+   <label for="wk">Clé Windy Webcams (facultative)</label>
+   <div class="keyrow"><input id="wk" type="password" autocomplete="off"><button class="primary">Enregistrer</button></div>
+   <small>Ajoute les webcams Windy. La clé reste sur cet appareil.</small>
+   <p id="wmsg" role="status"></p>
+  </form>
+  <p id="ver" class="small">Version dev</p>
+ </div>
+ <form method="dialog" class="foot"><button value="cancel" class="primary">Fermer</button></form>
+</div></dialog>
+
 <script>
 // Toute panne de l'appli doit se voir, y compris si un fichier ne se charge pas.
-let enPanne='';function panne(m){enPanne=m;for(const i of ['status','wmsg']){const e=document.getElementById(i);if(e)e.textContent="L'appli a un problème : "+m+". Recharge la page.";}}
+let enPanne='';function panne(m){enPanne=m;for(const i of ['panne','wmsg']){const e=document.getElementById(i);if(e){e.textContent="L'appli a un problème : "+m+". Rechargez la page.";e.hidden=false;}}}
 addEventListener('error',e=>{if(e.target&&e.target.tagName==='SCRIPT')panne('un fichier ne se charge pas');else if(e.message)panne(e.message);},true);
 addEventListener('unhandledrejection',e=>panne(e.reason&&e.reason.message||'erreur inconnue'));
 document.getElementById('windy').addEventListener('submit',e=>{e.preventDefault();enPanne?panne(enPanne):document.getElementById('wmsg').textContent='Vérification…';});
